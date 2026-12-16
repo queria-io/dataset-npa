@@ -2,7 +2,19 @@
    警察の都道府県コードを code.prefecture と結合して JIS に変換し、市区町村コード（標準地域コードの下 3 桁）と合わせて
    全国地方公共団体コード（6 桁）を作る。 #}
 
-{{ config(materialized='table') }}
+{# dbt は一時テーブルに書いてから改名するため、書き込み中だけスキーマの設定を変える。
+   並列書き込みで離れた地点が同じ行グループに入らないようにする。 #}
+{{ config(
+    materialized='table',
+    pre_hook=[
+        "SET threads = 1",
+        "CALL npa.set_option('parquet_row_group_size', 8192, schema => 'main')",
+    ],
+    post_hook=[
+        "CALL npa.set_option('parquet_row_group_size', 122880, schema => 'main')",
+        "RESET threads",
+    ],
+) }}
 
 with accidents as (
     select
@@ -55,3 +67,7 @@ select
     longitude,
     ST_Point(longitude, latitude) as geometry
 from accidents
+order by st_hilbert(
+    longitude, latitude,
+    {'min_x': 122.0, 'min_y': 20.0, 'max_x': 154.5, 'max_y': 46.0}::box_2d
+)
