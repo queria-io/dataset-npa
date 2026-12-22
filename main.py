@@ -10,7 +10,9 @@
            手口×年月の CSV へ整形する。
 5. town_crime: 警視庁の町丁別、罪種別及び手口別認知件数（年累計）を取得し、
            年×町丁字の CSV へ整形する。
-6. dbt:    dbt ビルド。
+6. driver_license: 警察庁 運転免許統計の補足資料から種類別の免許保有者数の表を取得し、
+           表×行×免許の種類の CSV へ整形する。
+7. dbt:    dbt ビルド。
 """
 
 import logging
@@ -20,6 +22,7 @@ from dbt.cli.main import dbtRunner
 
 import crime
 import crime_stats
+import driver_license
 import fraud_stats
 import honhyo
 import town_crime
@@ -33,6 +36,8 @@ CRIME_CSV_PATH = WORK_DIR / "npa_crime.csv"
 CRIME_STATS_CSV_PATH = WORK_DIR / "npa_crime_stats.csv"
 FRAUD_STATS_CSV_PATH = WORK_DIR / "npa_fraud_stats.csv"
 TOWN_CRIME_CSV_PATH = WORK_DIR / "npa_town_crime.csv"
+DRIVER_LICENSE_CSV_PATH = WORK_DIR / "npa_driver_license.csv"
+DRIVER_LICENSE_SOURCE_FILES_PATH = WORK_DIR / "npa_driver_license_source_files.ndjson"
 
 
 def dbt_build() -> None:
@@ -46,27 +51,31 @@ def dbt_build() -> None:
 def main() -> None:
     WORK_DIR.mkdir(exist_ok=True)
 
-    logger.info("1/6: honhyo (交通事故 本票)")
+    logger.info("1/7: honhyo (交通事故 本票)")
     rows = honhyo.download_and_normalize(CSV_PATH)
     logger.info(f"  npa_honhyo.csv: {rows} rows")
 
-    logger.info("2/6: crime (犯罪発生情報)")
+    logger.info("2/7: crime (犯罪発生情報)")
     rows = crime.download_and_normalize(CRIME_CSV_PATH)
     logger.info(f"  npa_crime.csv: {rows} rows")
 
-    logger.info("3/6: crime_stats (犯罪統計資料)")
+    logger.info("3/7: crime_stats (犯罪統計資料)")
     rows = crime_stats.download_and_normalize(CRIME_STATS_CSV_PATH)
     logger.info(f"  npa_crime_stats.csv: {rows} rows")
 
-    logger.info("4/6: fraud_stats (特殊詐欺の認知・検挙状況)")
+    logger.info("4/7: fraud_stats (特殊詐欺の認知・検挙状況)")
     rows = fraud_stats.download_and_normalize(FRAUD_STATS_CSV_PATH)
     logger.info(f"  npa_fraud_stats.csv: {rows} rows")
 
-    logger.info("5/6: town_crime (警視庁 町丁別認知件数)")
+    logger.info("5/7: town_crime (警視庁 町丁別認知件数)")
     rows = town_crime.download_and_normalize(TOWN_CRIME_CSV_PATH)
     logger.info(f"  npa_town_crime.csv: {rows} rows")
 
-    logger.info("6/6: dbt build")
+    logger.info("6/7: driver_license (運転免許統計)")
+    rows = driver_license.download_and_normalize(DRIVER_LICENSE_CSV_PATH, DRIVER_LICENSE_SOURCE_FILES_PATH)
+    logger.info(f"  npa_driver_license.csv: {rows} rows")
+
+    logger.info("7/7: dbt build")
     dbt_build()
 
 

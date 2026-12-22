@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: raw_driver_license_holders
+    columns:
+      - name: year
+      - name: table_number
+      - name: sex
+      - name: row_label
+      - name: license_class
+      - name: license_type
+      - name: holders
+      - name: source_sha256
+
+  - name: raw_driver_license_source_files
+    columns:
+      - name: file
+      - name: title
+      - name: page_url
+      - name: url
+      - name: sha256
+      - name: bytes
+      - name: media_type
+      - name: retrieved_at
+      - name: etag
+      - name: last_modified

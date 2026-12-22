@@ -1,0 +1,41 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 取り込んだファイル（運転免許統計）
+description: |-
+  `holders_by_prefecture` と `holders_by_age_group` の元になった Excel（運転免許統計の補足資料 1）を、1 ファイル 1 行で持つテーブルです。取得した場所と時刻、SHA-256 が分かります。
+
+  - 警察庁は同じ URL のファイルを訂正後のものに差し替えることがあります
+  - ファイル本体は保存していません。source_url から取得できます
+topics:
+  - 警察庁
+  - 運転免許
+licenses:
+  - JP-PDL-1.0
+sources:
+  - menkyo
+primary_key: [file]
+columns:
+  - name: file
+    title: ファイル名
+  - name: title
+    title: 資料名
+  - name: page_url
+    title: 掲載ページの URL
+  - name: source_url
+    title: ファイルの URL
+  - name: sha256
+    title: SHA-256
+    description: 保有者数の表の source_sha256 と結合する
+  - name: bytes
+    title: 大きさ
+    description: バイト
+  - name: media_type
+    title: メディアタイプ
+  - name: retrieved_at
+    title: 取得時刻
+    description: UTC
+  - name: etag
+    title: ETag
+    description: 応答の ETag ヘッダー。無ければ NULL
+  - name: last_modified
+    title: Last-Modified
+    description: 応答の Last-Modified ヘッダー。無ければ NULL

@@ -5,6 +5,7 @@ on:
     branches: [main]
   schedule:
     - cron: "0 19 20 4 *" # 毎年4月21日 04:00 JST（前年確定データの公開後）
+    - cron: "0 19 14 7 *" # 毎年7月15日 04:00 JST（運転免許統計の掲載後。掲載は3〜6月）
   workflow_dispatch:
 
 concurrency:

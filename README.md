@@ -8,10 +8,11 @@
 - 都道府県警察の犯罪発生情報（[警察庁 犯罪オープンデータ リンク集](https://www.npa.go.jp/toukei/seianki/hanzaiopendatalink.html)から各府県警の公開ページへ）
 - [警察庁 犯罪統計](https://www.npa.go.jp/publications/statistics/sousa/statistics.html)（政府統計の総合窓口 e-Stat 掲載の CSV）
 - [警察庁 特殊詐欺の認知・検挙状況等について](https://www.npa.go.jp/publications/statistics/sousa/sagi.html)
+- [警察庁 運転免許統計](https://www.npa.go.jp/publications/statistics/koutsuu/menkyo.html)
 - [警視庁 区市町村の町丁別、罪種別及び手口別認知件数](https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/ninchikensu.html)
 
 
-交通事故統計情報と特殊詐欺の統計は、警察庁ウェブサイトのコンテンツに準拠する
+交通事故統計情報・特殊詐欺の統計・運転免許統計は、警察庁ウェブサイトのコンテンツに準拠する
 [公共データ利用規約（第1.0版）（PDL1.0）](https://www.npa.go.jp/rules/index.html)に従います。
 
 犯罪統計資料は、[政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）準拠）](https://www.e-stat.go.jp/terms-of-use)に従います。
@@ -45,6 +46,9 @@
 | `crime.prefecture_crime` | 都道府県別・罪種別の認知件数・検挙件数・検挙人員（2020〜2025 年） | 5,640 |
 | `crime.special_fraud` | 特殊詐欺の全国の手口別・月別の認知件数・被害額（2020 年 1 月から） | 1,072 |
 | `crime.tokyo_town_crime` | 東京都の町丁字別・罪種別・手口別の認知件数（2009 年から） | 87,273 |
+| `driver_license.holders_by_prefecture` | 都道府県別・男女別・免許の種類別の運転免許保有者数（2015 年末から毎年） | 14,288 |
+| `driver_license.holders_by_age_group` | 全国の年齢階級別・男女別・免許の種類別の運転免許保有者数（2015 年末から毎年） | 4,560 |
+| `driver_license.source_files` | 運転免許保有者数の元になった Excel（1 ファイル 1 行） | 11 |
 | `code.prefecture` | 交通事故統計の都道府県コード（警察）と JIS の都道府県コードの対応 | 51 |
 
 ## 使い方
@@ -263,6 +267,59 @@ modus が「特殊詐欺」の行は全手口の合計なので、手口の行�
 取得時に全行で一致を確かめています。区市町村計と都全体の合計の行も、町丁字の行の合計と突き合わせたうえで
 収録から外しています。発生地が都外（他県）・海外・不明の認知は町丁字に属さないので収録しません。
 そのため町丁字を合計しても都全体の認知件数とは一致しません。当年の月累計（年途中の値）は収録しません。
+
+## driver_license.holders_by_prefecture
+
+警察庁の運転免許統計（補足資料1）の都道府県別・種類別運転免許保有者数です。1年×1都道府県×男女×1種類で1行、
+2015年末から毎年の値を収録します。
+
+- year: 年（INTEGER、西暦。12月31日現在）
+- prefecture_code: 都道府県コード（VARCHAR、JIS X 0401 の2桁）
+- prefecture: 都道府県（VARCHAR、原典の「警視庁」は東京都）
+- sex: 男女（VARCHAR、男／女）
+- license_class: 免許の区分（VARCHAR、第一種免許／第二種免許）
+- license_type: 免許の種類（VARCHAR、大型／中型／準中型（2017年から）／普通／大型特殊／大型二輪／普通二輪／小型特殊／原付／牽引（第二種だけ））
+- holder_count: 保有者数（INTEGER、人）
+- source_sha256: 元のファイルの SHA-256（VARCHAR、`driver_license.source_files` の `sha256` と結合する）
+
+1人を1回だけ数えた値で、2種類以上の免許を持つ人は上位の免許に入ります。免許の種類を合計すると保有者数になりますが、
+大型二輪などの免許を持つ人の総数は分かりません。道路交通法の改正により、普通免許を2007年6月1日までに取った人は中型、
+2007年6月2日から2017年3月11日までに取った人は準中型（2016年末までの値では普通）に入るので、年をまたいで種類ごとの人数を比べないでください。
+
+男女計・小計・合計の行は収録していません。原典の男女計・小計・合計がその内訳の和と一致することと、都道府県別と年齢別の
+合計が一致することを、取得時に全年・全項目で確かめています。運転免許現在数（免許の件数）・交付件数・申請による取消件数の表は収録しません。
+
+## driver_license.holders_by_age_group
+
+警察庁の運転免許統計（補足資料1）の年齢別・種類別運転免許保有者数です。全国の値を、1年×1年齢階級×男女×1種類で1行に持ち、
+2015年末から毎年の値を収録します。数え方は `driver_license.holders_by_prefecture` と同じです。
+
+- year: 年（INTEGER、西暦。12月31日現在）
+- age_group: 年齢階級（VARCHAR、16-19／20-24 から 80-84 までの5歳階級／85歳以上）
+- min_age: 年齢の下限（INTEGER、歳）
+- max_age: 年齢の上限（INTEGER、歳。85歳以上は NULL）
+- sex: 男女（VARCHAR、男／女）
+- license_class: 免許の区分（VARCHAR、第一種免許／第二種免許）
+- license_type: 免許の種類（VARCHAR、大型／中型／準中型（2017年から）／普通／大型特殊／大型二輪／普通二輪／小型特殊／原付／牽引（第二種だけ））
+- holder_count: 保有者数（INTEGER、人）
+- source_sha256: 元のファイルの SHA-256（VARCHAR、`driver_license.source_files` の `sha256` と結合する）
+
+原典の65歳以上・70歳以上・75歳以上・80歳以上の再掲行は収録していません。`min_age` で絞って合計すると同じ値になります。
+
+## driver_license.source_files
+
+`driver_license` の2つの表の元になった Excel を、1ファイル1行で持ちます。警察庁は同じ URL のファイルを訂正後のものに
+差し替えることがあるので、公開中の値がどのファイルのものかを `sha256` と取得時刻で確かめられます。
+
+- file: ファイル名（VARCHAR）
+- title: 資料名（VARCHAR）
+- page_url: 掲載ページの URL（VARCHAR）
+- source_url: ファイルの URL（VARCHAR）
+- sha256: SHA-256（VARCHAR）
+- bytes: 大きさ（BIGINT、バイト）
+- media_type: メディアタイプ（VARCHAR）
+- retrieved_at: 取得時刻（TIMESTAMP WITH TIME ZONE、UTC）
+- etag / last_modified: 応答のヘッダー（VARCHAR、無ければ NULL）
 
 ## 更新
 
