@@ -20,6 +20,13 @@ models:
     code:
       mart:
         +materialized: table
+    driver_license:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+      mart:
+        +materialized: table
     crime:
       raw:
         +materialized: table

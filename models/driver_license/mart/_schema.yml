@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: holders_by_prefecture
+    access: public
+    columns:
+      - name: year
+      - name: prefecture_code
+      - name: prefecture
+      - name: sex
+      - name: license_class
+      - name: license_type
+      - name: holder_count
+      - name: source_sha256
+
+  - name: holders_by_age_group
+    access: public
+    columns:
+      - name: year
+      - name: age_group
+      - name: min_age
+      - name: max_age
+      - name: sex
+      - name: license_class
+      - name: license_type
+      - name: holder_count
+      - name: source_sha256
+
+  - name: source_files
+    access: public
+    columns:
+      - name: file
+      - name: title
+      - name: page_url
+      - name: source_url
+      - name: sha256
+      - name: bytes
+      - name: media_type
+      - name: retrieved_at
+      - name: etag
+      - name: last_modified

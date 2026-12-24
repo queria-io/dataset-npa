@@ -1,0 +1,45 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 運転免許保有者数（都道府県別・免許の種類別）
+description: |-
+  運転免許を持つ人の数を、1 年×1 都道府県×男女×1 つの免許の種類で 1 行に持つテーブルです。警察庁の運転免許統計の年末現在の値で、2015 年末から毎年の値を収録します。交通事故の件数を免許保有者当たりで比べるときの分母に使えます。
+
+  - 1 人を 1 回だけ数えます。2 種類以上の免許を持つ人は上位の免許（第二種の大型・中型・普通・大型特殊・牽引、第一種の大型・中型・準中型・普通・大型特殊・大型二輪・普通二輪・小型特殊・原付の順）に入るので、免許の種類を合計すると保有者数になります。大型二輪などの免許を持つ人の総数は分かりません
+  - 普通免許は取った時期で入る種類が違います。2007 年 6 月 1 日までに取った人は中型、2007 年 6 月 2 日から 2017 年 3 月 11 日までに取った人は準中型（2016 年末までの値では普通）に入ります。年をまたいで種類ごとの人数を比べないでください
+  - 値は警察庁が後から訂正することがあります。どのファイルから取った値かは source_sha256 で source_files と結合すると分かります
+  - 男女計・小計・合計の行はありません
+topics:
+  - 警察庁
+  - 運転免許
+  - 免許保有者
+  - 都道府県
+  - 交通安全
+licenses:
+  - JP-PDL-1.0
+sources:
+  - menkyo
+columns:
+  - name: year
+    title: 年
+    description: 西暦。12月31日現在
+  - name: prefecture_code
+    title: 都道府県コード
+    description: JIS X 0401 の2桁（01〜47）
+    entity: prefecture
+  - name: prefecture
+    title: 都道府県
+    description: 原典の「警視庁」は東京都
+  - name: sex
+    title: 男女
+    description: 男・女
+  - name: license_class
+    title: 免許の区分
+    description: 第一種免許・第二種免許（旅客を運送するための免許）
+  - name: license_type
+    title: 免許の種類
+    description: 大型・中型・準中型・普通・大型特殊・大型二輪・普通二輪・小型特殊・原付・牽引。準中型は2017年から。第二種は大型・中型・普通・大型特殊・牽引だけ
+  - name: holder_count
+    title: 保有者数
+    description: 人。上位の免許がこの種類である人の数
+  - name: source_sha256
+    title: 元のファイルの SHA-256
+    description: source_files の sha256 と結合する
