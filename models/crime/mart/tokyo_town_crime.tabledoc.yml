@@ -34,91 +34,183 @@ sources:
   - ninchikensu
 columns:
   - name: year
-    title: 対象年
-    description: 西暦。1〜12月の年累計
+    title:
+      ja: 対象年
+      en: Target year
+    description:
+      ja: 西暦。1〜12月の年累計
+      en: Calendar year. Cumulative total for January to December
   - name: city_code
-    title: 市区町村コード
-    description: 全国地方公共団体コード6桁（チェックデジット付き）
+    title:
+      ja: 市区町村コード
+      en: Municipality code
+    description:
+      ja: 全国地方公共団体コード6桁（チェックデジット付き）
+      en: 6-digit local government code (with check digit)
     entity: city
   - name: municipality
-    title: 区市町村
-    description: 区市町村名。原表の郡名・島名（西多摩郡・三宅島など）は外してある
+    title:
+      ja: 区市町村
+      en: Ward or municipality
+    description:
+      ja: 区市町村名。原表の郡名・島名（西多摩郡・三宅島など）は外してある
+      en: Name of the ward, city, town, or village. District (gun) and island names in the original table (such as 西多摩郡 and 三宅島) have been removed
   - name: town
-    title: 町丁字
-    description: 区市町村名を除いた町丁字名。「以下不詳」は町丁字が不明の認知、NULL は区市町村名だけの行
+    title:
+      ja: 町丁字
+      en: Town or block area (chome)
+    description:
+      ja: 区市町村名を除いた町丁字名。「以下不詳」は町丁字が不明の認知、NULL は区市町村名だけの行
+      en: Block area or aza name excluding the ward, city, town, or village name. "以下不詳" is for recognized cases whose block area or aza is unknown, and NULL is for rows with only the ward, city, town, or village name
     entity: small_area
   - name: total
-    title: 総合計
-    description: 刑法犯の認知件数の合計
+    title:
+      ja: 総合計
+      en: Grand total
+    description:
+      ja: 刑法犯の認知件数の合計
+      en: Total number of recognized Penal Code offenses
   - name: heinous_total
-    title: 凶悪犯計
+    title:
+      ja: 凶悪犯計
+      en: Total felonious offenses
   - name: heinous_robbery
-    title: 凶悪犯（強盗）
+    title:
+      ja: 凶悪犯（強盗）
+      en: Felonious offenses (robbery)
   - name: heinous_other
-    title: 凶悪犯（その他）
+    title:
+      ja: 凶悪犯（その他）
+      en: Felonious offenses (other)
   - name: violent_total
-    title: 粗暴犯計
+    title:
+      ja: 粗暴犯計
+      en: Total violent offenses
   - name: violent_unlawful_assembly
-    title: 粗暴犯（凶器準備集合）
+    title:
+      ja: 粗暴犯（凶器準備集合）
+      en: Violent offenses (unlawful assembly with weapons)
   - name: violent_assault
-    title: 粗暴犯（暴行）
+    title:
+      ja: 粗暴犯（暴行）
+      en: Violent offenses (assault)
   - name: violent_injury
-    title: 粗暴犯（傷害）
+    title:
+      ja: 粗暴犯（傷害）
+      en: Violent offenses (bodily injury)
   - name: violent_intimidation
-    title: 粗暴犯（脅迫）
+    title:
+      ja: 粗暴犯（脅迫）
+      en: Violent offenses (intimidation)
   - name: violent_extortion
-    title: 粗暴犯（恐喝）
+    title:
+      ja: 粗暴犯（恐喝）
+      en: Violent offenses (extortion)
   - name: burglary_total
-    title: 侵入窃盗計
+    title:
+      ja: 侵入窃盗計
+      en: Total break-in theft
   - name: burglary_safe
-    title: 侵入窃盗（金庫破り）
+    title:
+      ja: 侵入窃盗（金庫破り）
+      en: Burglary (safe breaking)
   - name: burglary_school
-    title: 侵入窃盗（学校荒し）
+    title:
+      ja: 侵入窃盗（学校荒し）
+      en: Burglary (school break-in)
   - name: burglary_office
-    title: 侵入窃盗（事務所荒し）
+    title:
+      ja: 侵入窃盗（事務所荒し）
+      en: Burglary (office break-in)
   - name: burglary_shop
-    title: 侵入窃盗（出店荒し）
+    title:
+      ja: 侵入窃盗（出店荒し）
+      en: Burglary (shop break-in)
   - name: burglary_vacant_house
-    title: 侵入窃盗（空き巣）
+    title:
+      ja: 侵入窃盗（空き巣）
+      en: Burglary (unoccupied home)
   - name: burglary_night
-    title: 侵入窃盗（忍込み）
+    title:
+      ja: 侵入窃盗（忍込み）
+      en: Burglary (nighttime intrusion while residents sleep)
   - name: burglary_occupied_house
-    title: 侵入窃盗（居空き）
+    title:
+      ja: 侵入窃盗（居空き）
+      en: Burglary (intrusion while residents are at home)
   - name: burglary_other
-    title: 侵入窃盗（その他）
+    title:
+      ja: 侵入窃盗（その他）
+      en: Burglary (other)
   - name: non_burglary_total
-    title: 非侵入窃盗計
+    title:
+      ja: 非侵入窃盗計
+      en: Total non-break-in theft
   - name: non_burglary_car
-    title: 非侵入窃盗（自動車盗）
+    title:
+      ja: 非侵入窃盗（自動車盗）
+      en: Non-burglary theft (car theft)
   - name: non_burglary_motorcycle
-    title: 非侵入窃盗（オートバイ盗）
+    title:
+      ja: 非侵入窃盗（オートバイ盗）
+      en: Non-burglary theft (motorcycle theft)
   - name: non_burglary_bicycle
-    title: 非侵入窃盗（自転車盗）
+    title:
+      ja: 非侵入窃盗（自転車盗）
+      en: Non-burglary theft (bicycle theft)
   - name: non_burglary_from_car
-    title: 非侵入窃盗（車上ねらい）
+    title:
+      ja: 非侵入窃盗（車上ねらい）
+      en: Non-burglary theft (theft from vehicles)
   - name: non_burglary_vending_machine
-    title: 非侵入窃盗（自販機ねらい）
+    title:
+      ja: 非侵入窃盗（自販機ねらい）
+      en: Non-burglary theft (vending machine theft)
   - name: non_burglary_construction_site
-    title: 非侵入窃盗（工事場ねらい）
+    title:
+      ja: 非侵入窃盗（工事場ねらい）
+      en: Non-burglary theft (construction site theft)
   - name: non_burglary_pickpocket
-    title: 非侵入窃盗（すり）
+    title:
+      ja: 非侵入窃盗（すり）
+      en: Non-burglary theft (pickpocketing)
   - name: non_burglary_snatching
-    title: 非侵入窃盗（ひったくり）
+    title:
+      ja: 非侵入窃盗（ひったくり）
+      en: Non-burglary theft (purse snatching)
   - name: non_burglary_unattended
-    title: 非侵入窃盗（置引き）
+    title:
+      ja: 非侵入窃盗（置引き）
+      en: Non-burglary theft (theft of unattended belongings)
   - name: non_burglary_shoplifting
-    title: 非侵入窃盗（万引き）
+    title:
+      ja: 非侵入窃盗（万引き）
+      en: Non-burglary theft (shoplifting)
   - name: non_burglary_other
-    title: 非侵入窃盗（その他）
+    title:
+      ja: 非侵入窃盗（その他）
+      en: Non-burglary theft (other)
   - name: other_total
-    title: その他計
+    title:
+      ja: その他計
+      en: Total other offenses
   - name: other_fraud
-    title: その他（詐欺）
+    title:
+      ja: その他（詐欺）
+      en: Other offenses (fraud)
   - name: other_embezzlement_lost_property
-    title: その他（占有離脱物横領）
+    title:
+      ja: その他（占有離脱物横領）
+      en: Other offenses (embezzlement of lost property)
   - name: other_intellectual
-    title: その他（その他知能犯）
+    title:
+      ja: その他（その他知能犯）
+      en: Other offenses (other intellectual offenses)
   - name: other_gambling
-    title: その他（賭博）
+    title:
+      ja: その他（賭博）
+      en: Other offenses (gambling)
   - name: other_penal_code
-    title: その他（その他刑法犯）
+    title:
+      ja: その他（その他刑法犯）
+      en: Other offenses (other Penal Code offenses)

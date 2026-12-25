@@ -5,44 +5,86 @@ description: |-
 hidden: true
 columns:
   - name: crime_name
-    description: 罪名（窃盗）
+    description:
+      ja: 罪名（窃盗）
+      en: Offense name (theft)
   - name: modus
-    description: 手口（ひったくり・車上ねらい・部品ねらい・自動販売機ねらい・自動車盗・オートバイ盗・自転車盗）
+    description:
+      ja: 手口（ひったくり・車上ねらい・部品ねらい・自動販売機ねらい・自動車盗・オートバイ盗・自転車盗）
+      en: Method (ひったくり (purse snatching), 車上ねらい (theft from vehicles), 部品ねらい (vehicle parts theft), 自動販売機ねらい (vending machine theft), 自動車盗 (car theft), オートバイ盗 (motorcycle theft), 自転車盗 (bicycle theft))
   - name: police_station
-    description: 管轄警察署（発生地）
+    description:
+      ja: 管轄警察署（発生地）
+      en: Police station with jurisdiction (place of occurrence)
   - name: police_box
-    description: 管轄交番・駐在所（発生地）
+    description:
+      ja: 管轄交番・駐在所（発生地）
+      en: Police box (koban) or residential police box with jurisdiction (place of occurrence)
   - name: city_code
-    description: 市区町村コード（発生地）。県により先頭ゼロが欠落した5桁表記が混在
+    description:
+      ja: 市区町村コード（発生地）。県により先頭ゼロが欠落した5桁表記が混在
+      en: Municipality code (place of occurrence). Depending on the prefecture, 5-digit notation with the leading zero dropped is mixed in
   - name: prefecture
-    description: 都道府県（発生地）。発生地不明の場合は空
+    description:
+      ja: 都道府県（発生地）。発生地不明の場合は空
+      en: Prefecture (place of occurrence). Empty when the place of occurrence is unknown
   - name: city
-    description: 市区町村（発生地）
+    description:
+      ja: 市区町村（発生地）
+      en: Municipality (place of occurrence)
   - name: town
-    description: 町丁目（発生地）
+    description:
+      ja: 町丁目（発生地）
+      en: Block area (chome) (place of occurrence)
   - name: occurred_date_raw
-    description: 発生年月日（始期）。YYYYMMDD 形式または「不明」
+    description:
+      ja: 発生年月日（始期）。YYYYMMDD 形式または「不明」
+      en: Date of occurrence (start). YYYYMMDD format or "不明" (unknown)
   - name: occurred_hour_raw
-    description: 発生時（始期）。0〜23 または「不明」
+    description:
+      ja: 発生時（始期）。0〜23 または「不明」
+      en: Hour of occurrence (start). 0 to 23 or "不明" (unknown)
   - name: location
-    description: 発生場所（道路上・駐車（輪）場・一戸建住宅等）
+    description:
+      ja: 発生場所（道路上・駐車（輪）場・一戸建住宅等）
+      en: Place of occurrence (道路上 (on a road), 駐車（輪）場 (parking lot or bicycle parking), 一戸建住宅 (detached house), and so on)
   - name: location_detail
-    description: 発生場所の詳細（ひったくりには存在しない）
+    description:
+      ja: 発生場所の詳細（ひったくりには存在しない）
+      en: Details of the place of occurrence (does not exist for ひったくり)
   - name: victim_gender
-    description: 被害者の性別（ひったくりのみ）
+    description:
+      ja: 被害者の性別（ひったくりのみ）
+      en: Gender of the victim (ひったくり only)
   - name: victim_age
-    description: 被害者の年齢（ひったくり・自転車盗のみ）
+    description:
+      ja: 被害者の年齢（ひったくり・自転車盗のみ）
+      en: Age of the victim (ひったくり and 自転車盗 only)
   - name: victim_occupation
-    description: 被害者の職業（自転車盗のみ）
+    description:
+      ja: 被害者の職業（自転車盗のみ）
+      en: Occupation of the victim (自転車盗 only)
   - name: cash_damage
-    description: 現金被害の有無（ひったくり・車上ねらい・自動販売機ねらいのみ）
+    description:
+      ja: 現金被害の有無（ひったくり・車上ねらい・自動販売機ねらいのみ）
+      en: Whether there was cash loss (ひったくり, 車上ねらい, and 自動販売機ねらい only)
   - name: lock_status
-    description: 施錠関係（車上ねらい・自動車盗・オートバイ盗・自転車盗のみ）
+    description:
+      ja: 施錠関係（車上ねらい・自動車盗・オートバイ盗・自転車盗のみ）
+      en: Locking status (車上ねらい, 自動車盗, オートバイ盗, and 自転車盗 only)
   - name: anti_theft_device
-    description: 盗難防止装置の有無（自動車盗・オートバイ盗のみ）
+    description:
+      ja: 盗難防止装置の有無（自動車盗・オートバイ盗のみ）
+      en: Whether there was an anti-theft device (自動車盗 and オートバイ盗 only)
   - name: stolen_property
-    description: 現金以外の主な被害品（部品ねらい・自動車盗・オートバイ盗のみ）
+    description:
+      ja: 現金以外の主な被害品（部品ねらい・自動車盗・オートバイ盗のみ）
+      en: Main stolen items other than cash (部品ねらい, 自動車盗, and オートバイ盗 only)
   - name: source_prefecture
-    description: データ公表元の都道府県警察（発生地の都道府県とは別に常に値を持つ）
+    description:
+      ja: データ公表元の都道府県警察（発生地の都道府県とは別に常に値を持つ）
+      en: Prefectural police that published the data (always has a value, separately from the prefecture of the place of occurrence)
   - name: data_year
-    description: 公開データの対象年（西暦）
+    description:
+      ja: 公開データの対象年（西暦）
+      en: Target year of the published data (calendar year)

@@ -6,84 +6,166 @@ description: |-
 hidden: true
 columns:
   - name: year
-    description: 対象年（西暦。1〜12月の年累計）
+    description:
+      ja: 対象年（西暦。1〜12月の年累計）
+      en: Target year (calendar year. Cumulative total for January to December)
   - name: city_code
-    description: 全国地方公共団体コード6桁
+    description:
+      ja: 全国地方公共団体コード6桁
+      en: 6-digit local government code
   - name: municipality
-    description: 区市町村名（郡名・島名を外した正式名）
+    description:
+      ja: 区市町村名（郡名・島名を外した正式名）
+      en: Name of the ward, city, town, or village (official name without district (gun) and island names)
   - name: town
-    description: 区市町村名を除いた町丁字名。区市町村名だけの行は NULL
+    description:
+      ja: 区市町村名を除いた町丁字名。区市町村名だけの行は NULL
+      en: Block area or aza name excluding the ward, city, town, or village name. NULL for rows with only the ward, city, town, or village name
   - name: total
-    description: 総合計
+    description:
+      ja: 総合計
+      en: Grand total
   - name: heinous_total
-    description: 凶悪犯計
+    description:
+      ja: 凶悪犯計
+      en: Total felonious offenses
   - name: heinous_robbery
-    description: 凶悪犯強盗
+    description:
+      ja: 凶悪犯強盗
+      en: 'Felonious offenses: robbery'
   - name: heinous_other
-    description: 凶悪犯その他
+    description:
+      ja: 凶悪犯その他
+      en: 'Felonious offenses: other'
   - name: violent_total
-    description: 粗暴犯計
+    description:
+      ja: 粗暴犯計
+      en: Total violent offenses
   - name: violent_unlawful_assembly
-    description: 粗暴犯凶器準備集合
+    description:
+      ja: 粗暴犯凶器準備集合
+      en: 'Violent offenses: unlawful assembly with weapons'
   - name: violent_assault
-    description: 粗暴犯暴行
+    description:
+      ja: 粗暴犯暴行
+      en: 'Violent offenses: assault'
   - name: violent_injury
-    description: 粗暴犯傷害
+    description:
+      ja: 粗暴犯傷害
+      en: 'Violent offenses: bodily injury'
   - name: violent_intimidation
-    description: 粗暴犯脅迫
+    description:
+      ja: 粗暴犯脅迫
+      en: 'Violent offenses: intimidation'
   - name: violent_extortion
-    description: 粗暴犯恐喝
+    description:
+      ja: 粗暴犯恐喝
+      en: 'Violent offenses: extortion'
   - name: burglary_total
-    description: 侵入窃盗計
+    description:
+      ja: 侵入窃盗計
+      en: Total break-in theft
   - name: burglary_safe
-    description: 侵入窃盗金庫破り
+    description:
+      ja: 侵入窃盗金庫破り
+      en: 'Break-in theft: safe breaking'
   - name: burglary_school
-    description: 侵入窃盗学校荒し
+    description:
+      ja: 侵入窃盗学校荒し
+      en: 'Break-in theft: school break-ins'
   - name: burglary_office
-    description: 侵入窃盗事務所荒し
+    description:
+      ja: 侵入窃盗事務所荒し
+      en: 'Break-in theft: office break-ins'
   - name: burglary_shop
-    description: 侵入窃盗出店荒し
+    description:
+      ja: 侵入窃盗出店荒し
+      en: 'Break-in theft: shop break-ins'
   - name: burglary_vacant_house
-    description: 侵入窃盗空き巣
+    description:
+      ja: 侵入窃盗空き巣
+      en: 'Break-in theft: burglary of unoccupied homes (akisu)'
   - name: burglary_night
-    description: 侵入窃盗忍込み
+    description:
+      ja: 侵入窃盗忍込み
+      en: 'Break-in theft: nighttime burglary while residents sleep (shinobikomi)'
   - name: burglary_occupied_house
-    description: 侵入窃盗居空き
+    description:
+      ja: 侵入窃盗居空き
+      en: 'Break-in theft: burglary while residents are at home (iaki)'
   - name: burglary_other
-    description: 侵入窃盗その他
+    description:
+      ja: 侵入窃盗その他
+      en: 'Break-in theft: other'
   - name: non_burglary_total
-    description: 非侵入窃盗計
+    description:
+      ja: 非侵入窃盗計
+      en: Total non-break-in theft
   - name: non_burglary_car
-    description: 非侵入窃盗自動車盗
+    description:
+      ja: 非侵入窃盗自動車盗
+      en: 'Non-break-in theft: car theft'
   - name: non_burglary_motorcycle
-    description: 非侵入窃盗オートバイ盗
+    description:
+      ja: 非侵入窃盗オートバイ盗
+      en: 'Non-break-in theft: motorcycle theft'
   - name: non_burglary_bicycle
-    description: 非侵入窃盗自転車盗
+    description:
+      ja: 非侵入窃盗自転車盗
+      en: 'Non-break-in theft: bicycle theft'
   - name: non_burglary_from_car
-    description: 非侵入窃盗車上ねらい
+    description:
+      ja: 非侵入窃盗車上ねらい
+      en: 'Non-break-in theft: theft from vehicles'
   - name: non_burglary_vending_machine
-    description: 非侵入窃盗自販機ねらい
+    description:
+      ja: 非侵入窃盗自販機ねらい
+      en: 'Non-break-in theft: vending machine theft'
   - name: non_burglary_construction_site
-    description: 非侵入窃盗工事場ねらい
+    description:
+      ja: 非侵入窃盗工事場ねらい
+      en: 'Non-break-in theft: theft from construction sites'
   - name: non_burglary_pickpocket
-    description: 非侵入窃盗すり
+    description:
+      ja: 非侵入窃盗すり
+      en: 'Non-break-in theft: pickpocketing'
   - name: non_burglary_snatching
-    description: 非侵入窃盗ひったくり
+    description:
+      ja: 非侵入窃盗ひったくり
+      en: 'Non-break-in theft: purse snatching'
   - name: non_burglary_unattended
-    description: 非侵入窃盗置引き
+    description:
+      ja: 非侵入窃盗置引き
+      en: 'Non-break-in theft: theft of unattended belongings'
   - name: non_burglary_shoplifting
-    description: 非侵入窃盗万引き
+    description:
+      ja: 非侵入窃盗万引き
+      en: 'Non-break-in theft: shoplifting'
   - name: non_burglary_other
-    description: 非侵入窃盗その他
+    description:
+      ja: 非侵入窃盗その他
+      en: 'Non-break-in theft: other'
   - name: other_total
-    description: その他計
+    description:
+      ja: その他計
+      en: Total other offenses
   - name: other_fraud
-    description: その他詐欺
+    description:
+      ja: その他詐欺
+      en: 'Other: fraud'
   - name: other_embezzlement_lost_property
-    description: その他占有離脱物横領
+    description:
+      ja: その他占有離脱物横領
+      en: 'Other: embezzlement of lost property'
   - name: other_intellectual
-    description: その他その他知能犯
+    description:
+      ja: その他その他知能犯
+      en: 'Other: other intellectual offenses'
   - name: other_gambling
-    description: その他賭博
+    description:
+      ja: その他賭博
+      en: 'Other: gambling'
   - name: other_penal_code
-    description: その他その他刑法犯
+    description:
+      ja: その他その他刑法犯
+      en: 'Other: other Penal Code offenses'
