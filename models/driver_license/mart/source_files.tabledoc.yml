@@ -23,27 +23,49 @@ sources:
 primary_key: [file]
 columns:
   - name: file
-    title: ファイル名
+    title:
+      ja: ファイル名
+      en: File name
   - name: title
-    title: 資料名
+    title:
+      ja: 資料名
+      en: Document title
   - name: page_url
-    title: 掲載ページの URL
+    title:
+      ja: 掲載ページの URL
+      en: URL of the posting page
   - name: source_url
-    title: ファイルの URL
+    title:
+      ja: ファイルの URL
+      en: File URL
   - name: sha256
     title: SHA-256
-    description: 保有者数の表の source_sha256 と結合する
+    description:
+      ja: 保有者数の表の source_sha256 と結合する
+      en: Joins with source_sha256 in the license holder count tables
   - name: bytes
-    title: 大きさ
-    description: バイト
+    title:
+      ja: 大きさ
+      en: Size
+    description:
+      ja: バイト
+      en: Bytes
   - name: media_type
-    title: メディアタイプ
+    title:
+      ja: メディアタイプ
+      en: Media type
   - name: retrieved_at
-    title: 取得時刻
+    title:
+      ja: 取得時刻
+      en: Retrieval time
     description: UTC
   - name: etag
     title: ETag
-    description: 応答の ETag ヘッダー。無ければ NULL
+    description:
+      ja: 応答の ETag ヘッダー。無ければ NULL
+      en: ETag header of the response. NULL if absent
   - name: last_modified
     title: Last-Modified
-    description: 応答の Last-Modified ヘッダー。無ければ NULL
+    description:
+      ja: 応答の Last-Modified ヘッダー。無ければ NULL
+      en: Last-Modified header of the response. NULL if absent
