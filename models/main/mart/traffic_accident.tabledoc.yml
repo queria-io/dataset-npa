@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 交通事故（発生地点）
-description: |-
-  死傷者を伴う交通事故の発生地点を 1 件 1 行で持つテーブルです。2024 年発生分で、発生日時・緯度経度・天候・道路形状・事故類型などを持ちます。
+title:
+  ja: 交通事故（発生地点）
+  en: Traffic accidents (locations)
+description:
+  ja: |-
+    死傷者を伴う交通事故の発生地点を 1 件 1 行で持つテーブルです。2024 年発生分で、発生日時・緯度経度・天候・道路形状・事故類型などを持ちます。
 
-  - 物損事故は含みません。死者は発生から 24 時間以内の死者です
-  - 市区町村で他のテーブルと結合するときは lg_code を使います。prefecture_code は警察独自のコード（北海道は方面別に 5 分割）です
+    - 物損事故は含みません。死者は発生から 24 時間以内の死者です
+    - 市区町村で他のテーブルと結合するときは lg_code を使います。prefecture_code は警察独自のコード（北海道は方面別に 5 分割）です
+  en: |-
+    A table of the locations of traffic accidents that caused death or injury, with one row per accident. It covers accidents that occurred in 2024, with the date and time of occurrence, latitude and longitude, weather, road shape, accident type and more.
+
+    - Property-damage-only accidents are not included. Fatalities are deaths within 24 hours of the accident
+    - Use lg_code to join with other tables by municipality. prefecture_code is a police-specific code (Hokkaido is split into five police areas)
 topics:
   - 警察庁
   - 交通事故

@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 交通事故統計の都道府県コード
-description: |-
-  交通事故統計の都道府県コード（警察の管轄区分）と、JIS X 0401 の都道府県コードの対応表です。main.traffic_accident の lg_code はこの対応で作っています。
+title:
+  ja: 交通事故統計の都道府県コード
+  en: Prefecture codes in traffic accident statistics
+description:
+  ja: |-
+    交通事故統計の都道府県コード（警察の管轄区分）と、JIS X 0401 の都道府県コードの対応表です。main.traffic_accident の lg_code はこの対応で作っています。
 
-  - 北海道は方面別に 5 つのコード（10〜14）があり、JIS コードはどれも 01 です
-  - 交通事故統計の市区町村コード（3 桁）は標準地域コードの市区町村の部分なので、JIS の都道府県コードと連結すると 5 桁の市区町村コードになります
+    - 北海道は方面別に 5 つのコード（10〜14）があり、JIS コードはどれも 01 です
+    - 交通事故統計の市区町村コード（3 桁）は標準地域コードの市区町村の部分なので、JIS の都道府県コードと連結すると 5 桁の市区町村コードになります
+  en: |-
+    A table that maps the prefecture codes of the traffic accident statistics (police jurisdictions) to the JIS X 0401 prefecture codes. lg_code in main.traffic_accident is built with this mapping.
+
+    - Hokkaido has five codes (10 to 14), one for each police area, and all of them have the JIS code 01
+    - The municipality code (3 digits) of the traffic accident statistics is the municipality part of the standard area code, so concatenating it with the JIS prefecture code gives the 5-digit municipality code
 topics:
   - 警察庁
   - 交通事故

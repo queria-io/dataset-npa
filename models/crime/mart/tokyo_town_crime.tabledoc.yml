@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 東京都の町丁字別・罪種別・手口別の認知件数
-description: |-
-  東京都内の刑法犯の認知件数を、町丁字ごとに罪種・手口の 37 区分で持つテーブルです。警視庁の公表値の年累計で、1 年×1 町丁字で 1 行、2009 年から 2025 年までです。
+title:
+  ja: 東京都の町丁字別・罪種別・手口別の認知件数
+  en: Reported cases in Tokyo by town block, offense type and modus operandi
+description:
+  ja: |-
+    東京都内の刑法犯の認知件数を、町丁字ごとに罪種・手口の 37 区分で持つテーブルです。警視庁の公表値の年累計で、1 年×1 町丁字で 1 行、2009 年から 2025 年までです。
 
-  - 認知が 0 件の町丁字は行がありません。0 件として扱ってください
-  - total は罪種の計（*_total）の合計、罪種の計は手口の合計なので、計と手口を足し合わせないでください
-  - 発生地が都外・不明の認知は含まないので、町丁字の合計は都全体の公表値と一致しません
+    - 認知が 0 件の町丁字は行がありません。0 件として扱ってください
+    - total は罪種の計（*_total）の合計、罪種の計は手口の合計なので、計と手口を足し合わせないでください
+    - 発生地が都外・不明の認知は含まないので、町丁字の合計は都全体の公表値と一致しません
+  en: |-
+    A table of reported Penal Code offenses in Tokyo, by town block, in 37 categories of offense type and modus operandi. The values are annual cumulative totals published by the Metropolitan Police Department, with one row per year and town block, from 2009 to 2025.
+
+    - Town blocks with no reported cases have no row. Treat them as zero
+    - total is the sum of the offense type totals (*_total), and each offense type total is the sum of its modus operandi, so do not add totals and modus operandi together
+    - Cases that occurred outside Tokyo or at an unknown location are not included, so the sum over town blocks does not match the published figure for all of Tokyo
 topics:
   - 警視庁
   - 東京都
