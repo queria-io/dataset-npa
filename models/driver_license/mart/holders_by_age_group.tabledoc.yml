@@ -1,12 +1,22 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 運転免許保有者数（年齢階級別・免許の種類別）
-description: |-
-  運転免許を持つ人の全国の数を、1 年×1 年齢階級×男女×1 つの免許の種類で 1 行に持つテーブルです。警察庁の運転免許統計の年末現在の値で、2015 年末から毎年の値を収録します。
+title:
+  ja: 運転免許保有者数（年齢階級別・免許の種類別）
+  en: Driver's license holders by age group and license type
+description:
+  ja: |-
+    運転免許を持つ人の全国の数を、1 年×1 年齢階級×男女×1 つの免許の種類で 1 行に持つテーブルです。警察庁の運転免許統計の年末現在の値で、2015 年末から毎年の値を収録します。
 
-  - 1 人を 1 回だけ数えます。2 種類以上の免許を持つ人は上位の免許（第二種の大型・中型・普通・大型特殊・牽引、第一種の大型・中型・準中型・普通・大型特殊・大型二輪・普通二輪・小型特殊・原付の順）に入るので、免許の種類を合計すると保有者数になります。大型二輪などの免許を持つ人の総数は分かりません
-  - 普通免許は取った時期で入る種類が違います。2007 年 6 月 1 日までに取った人は中型、2007 年 6 月 2 日から 2017 年 3 月 11 日までに取った人は準中型（2016 年末までの値では普通）に入ります。年をまたいで種類ごとの人数を比べないでください
-  - 値は警察庁が後から訂正することがあります。どのファイルから取った値かは source_sha256 で source_files と結合すると分かります
-  - 男女計・小計・合計の行はありません
+    - 1 人を 1 回だけ数えます。2 種類以上の免許を持つ人は上位の免許（第二種の大型・中型・普通・大型特殊・牽引、第一種の大型・中型・準中型・普通・大型特殊・大型二輪・普通二輪・小型特殊・原付の順）に入るので、免許の種類を合計すると保有者数になります。大型二輪などの免許を持つ人の総数は分かりません
+    - 普通免許は取った時期で入る種類が違います。2007 年 6 月 1 日までに取った人は中型、2007 年 6 月 2 日から 2017 年 3 月 11 日までに取った人は準中型（2016 年末までの値では普通）に入ります。年をまたいで種類ごとの人数を比べないでください
+    - 値は警察庁が後から訂正することがあります。どのファイルから取った値かは source_sha256 で source_files と結合すると分かります
+    - 男女計・小計・合計の行はありません
+  en: |-
+    A table of the nationwide number of people who hold a driver's license, with one row per year, age group, sex and license type. The values are those at the end of each year from the National Police Agency's driver's license statistics, for every year from the end of 2015.
+
+    - Each person is counted only once. A person who holds two or more licenses is counted under the highest one (in this order: Class 2 large, medium, ordinary, large special and trailer, then Class 1 large, medium, semi-medium, ordinary, large special, large motorcycle, ordinary motorcycle, small special and moped), so the sum over license types equals the number of license holders. The total number of people who hold a large motorcycle license or a similar license cannot be derived
+    - The license type that an ordinary license falls under depends on when it was obtained. People who obtained it on or before June 1, 2007 are counted under medium, and people who obtained it from June 2, 2007 to March 11, 2017 are counted under semi-medium (ordinary in values up to the end of 2016). Do not compare the number of people by license type across years
+    - The National Police Agency may correct values later. To find which file a value came from, join with source_files on source_sha256
+    - There are no rows for male and female combined, subtotals or totals
 topics:
   - 警察庁
   - 運転免許

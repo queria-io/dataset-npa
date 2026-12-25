@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 取り込んだファイル（運転免許統計）
-description: |-
-  `holders_by_prefecture` と `holders_by_age_group` の元になった Excel（運転免許統計の補足資料 1）を、1 ファイル 1 行で持つテーブルです。取得した場所と時刻、SHA-256 が分かります。
+title:
+  ja: 取り込んだファイル（運転免許統計）
+  en: Ingested files (driver's license statistics)
+description:
+  ja: |-
+    `holders_by_prefecture` と `holders_by_age_group` の元になった Excel（運転免許統計の補足資料 1）を、1 ファイル 1 行で持つテーブルです。取得した場所と時刻、SHA-256 が分かります。
 
-  - 警察庁は同じ URL のファイルを訂正後のものに差し替えることがあります
-  - ファイル本体は保存していません。source_url から取得できます
+    - 警察庁は同じ URL のファイルを訂正後のものに差し替えることがあります
+    - ファイル本体は保存していません。source_url から取得できます
+  en: |-
+    A table of the Excel files (supplementary material 1 of the driver's license statistics) that `holders_by_prefecture` and `holders_by_age_group` are built from, with one row per file. It shows where and when each file was retrieved, and its SHA-256.
+
+    - The National Police Agency may replace the file at the same URL with a corrected one
+    - The files themselves are not stored. You can download them from source_url
 topics:
   - 警察庁
   - 運転免許
