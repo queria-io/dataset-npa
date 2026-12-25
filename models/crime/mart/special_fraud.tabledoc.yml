@@ -1,7 +1,7 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
 title:
   ja: 特殊詐欺の認知・検挙状況（手口別・月別）
-  en: Reported and cleared cases of specialized fraud by modus operandi and month
+  en: Reported and cleared cases of communications fraud by modus operandi and month
 description:
   ja: |-
     特殊詐欺の全国の認知件数・被害額・検挙件数・検挙人員を、手口別・月別に持つテーブルです。2020 年 1 月から最新の公表月までで、都道府県別の値はありません。
@@ -10,7 +10,7 @@ description:
     - modus が「特殊詐欺」の行は全手口の合計です
     - 当年の値は暫定値（is_provisional）です
   en: |-
-    A table of nationwide reported cases, amount of damage, cleared cases and persons cleared for specialized fraud, by modus operandi and month. It covers January 2020 to the latest published month, and has no values by prefecture.
+    A table of nationwide reported cases, amount of damage, cleared cases and persons cleared for communications fraud, by modus operandi and month. It covers January 2020 to the latest published month, and has no values by prefecture.
 
     - There are two classifications of modus operandi, distinguished by classification_year, and 2025 is included in both. Do not concatenate or sum across classifications
     - Rows where modus is 「特殊詐欺」 are the total of all modus operandi

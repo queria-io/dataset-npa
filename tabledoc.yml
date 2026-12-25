@@ -11,7 +11,7 @@ description:
   en: |-
     Open data on traffic accidents and crime published by the National Police Agency, the Metropolitan Police Department and prefectural police. Traffic accidents have the location of each accident. Crime data has occurrence information by town block, and statistics by prefecture and for the whole country.
     Driver's license data has the number of license holders by prefecture and by age group.
-    The sources are the National Police Agency's traffic accident statistics, crime statistics, specialized fraud statistics and driver's license statistics, the Metropolitan Police Department's reported cases by town block, and crime occurrence data from 13 prefectural police forces.
+    The sources are the National Police Agency's traffic accident statistics, crime statistics, communications fraud statistics and driver's license statistics, the Metropolitan Police Department's reported cases by town block, and crime occurrence data from 13 prefectural police forces.
 image: cover.png
 topics:
   - 警察庁
