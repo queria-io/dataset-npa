@@ -30,65 +30,139 @@ sources:
   - hanzaiopendatalink
 columns:
   - name: crime_name
-    title: 罪名
-    description: 窃盗（一部に常習累犯窃盗）
+    title:
+      ja: 罪名
+      en: Offense name
+    description:
+      ja: 窃盗（一部に常習累犯窃盗）
+      en: 窃盗 (theft; in some cases 常習累犯窃盗, habitual repeat theft)
   - name: modus
-    title: 手口
-    description: ひったくり／車上ねらい／部品ねらい／自動販売機ねらい／自動車盗／オートバイ盗／自転車盗
+    title:
+      ja: 手口
+      en: Modus operandi
+    description:
+      ja: ひったくり／車上ねらい／部品ねらい／自動販売機ねらい／自動車盗／オートバイ盗／自転車盗
+      en: ひったくり (purse snatching)／車上ねらい (theft from vehicles)／部品ねらい (vehicle parts theft)／自動販売機ねらい (vending machine theft)／自動車盗 (car theft)／オートバイ盗 (motorcycle theft)／自転車盗 (bicycle theft)
   - name: prefecture
-    title: 都道府県（発生地）
-    description: 発生地不明の場合は NULL（空欄・「日本国内のいずれかの場所」等の文言を NULL に寄せている）
+    title:
+      ja: 都道府県（発生地）
+      en: Prefecture (place of occurrence)
+    description:
+      ja: 発生地不明の場合は NULL（空欄・「日本国内のいずれかの場所」等の文言を NULL に寄せている）
+      en: NULL when the place of occurrence is unknown (blanks and wording such as "日本国内のいずれかの場所" are normalized to NULL)
   - name: city_code
-    title: 市区町村コード（発生地）
-    description: JIS 市区町村コード6桁（チェックデジット付き）。政令指定都市は区コード
+    title:
+      ja: 市区町村コード（発生地）
+      en: Municipality code (place of occurrence)
+    description:
+      ja: JIS 市区町村コード6桁（チェックデジット付き）。政令指定都市は区コード
+      en: 6-digit JIS municipality code (with check digit). Ward codes for ordinance-designated cities
     entity: city
   - name: city
-    title: 市区町村（発生地）
+    title:
+      ja: 市区町村（発生地）
+      en: Municipality (place of occurrence)
   - name: town
-    title: 町丁目（発生地）
+    title:
+      ja: 町丁目（発生地）
+      en: Block area (chome) (place of occurrence)
     entity: small_area
   - name: occurred_date
-    title: 発生年月日（始期）
+    title:
+      ja: 発生年月日（始期）
+      en: Date of occurrence (start)
     description: |-
       発生日が「不明」のレコードは NULL。データは認知年（data_year）単位の公開のため、
       発生始期は認知年より過去に遡ることがある
   - name: occurred_hour
-    title: 発生時（始期）
-    description: 0〜23時。「不明」は NULL
+    title:
+      ja: 発生時（始期）
+      en: Hour of occurrence (start)
+    description:
+      ja: 0〜23時。「不明」は NULL
+      en: 0 to 23 h. "不明" (unknown) is NULL
   - name: location
-    title: 発生場所
-    description: 道路上・駐車（輪）場・一戸建住宅・4階建て以上共同住宅など
+    title:
+      ja: 発生場所
+      en: Place of occurrence
+    description:
+      ja: 道路上・駐車（輪）場・一戸建住宅・4階建て以上共同住宅など
+      en: 道路上 (on a road), 駐車（輪）場 (parking lot or bicycle parking), 一戸建住宅 (detached house), 4階建て以上共同住宅 (apartment building of 4 or more stories), and so on
   - name: location_detail
-    title: 発生場所の詳細
-    description: ひったくりには存在しない（NULL）
+    title:
+      ja: 発生場所の詳細
+      en: Details of the place of occurrence
+    description:
+      ja: ひったくりには存在しない（NULL）
+      en: Does not exist for ひったくり (NULL)
   - name: police_station
-    title: 管轄警察署（発生地）
+    title:
+      ja: 管轄警察署（発生地）
+      en: Police station with jurisdiction (place of occurrence)
   - name: police_box
-    title: 管轄交番・駐在所（発生地）
+    title:
+      ja: 管轄交番・駐在所（発生地）
+      en: Police box (koban) or residential police box with jurisdiction (place of occurrence)
   - name: victim_gender
-    title: 被害者の性別
-    description: ひったくりのみ（他手口は NULL）
+    title:
+      ja: 被害者の性別
+      en: Victim gender
+    description:
+      ja: ひったくりのみ（他手口は NULL）
+      en: ひったくり only (NULL for other methods)
   - name: victim_age
-    title: 被害者の年齢
-    description: 10歳代・20歳代…70歳以上等の年代区分。ひったくり・自転車盗のみ
+    title:
+      ja: 被害者の年齢
+      en: Victim age
+    description:
+      ja: 10歳代・20歳代…70歳以上等の年代区分。ひったくり・自転車盗のみ
+      en: Age group such as 10歳代 (teens), 20歳代 (20s), and so on up to 70歳以上 (70 or older). ひったくり and 自転車盗 only
   - name: victim_occupation
-    title: 被害者の職業
-    description: 自転車盗のみ（他手口は NULL）
+    title:
+      ja: 被害者の職業
+      en: Victim occupation
+    description:
+      ja: 自転車盗のみ（他手口は NULL）
+      en: 自転車盗 only (NULL for other methods)
   - name: cash_damage
-    title: 現金被害の有無
-    description: ひったくり・車上ねらい・自動販売機ねらいのみ
+    title:
+      ja: 現金被害の有無
+      en: Whether cash was stolen
+    description:
+      ja: ひったくり・車上ねらい・自動販売機ねらいのみ
+      en: ひったくり, 車上ねらい, and 自動販売機ねらい only
   - name: lock_status
-    title: 施錠関係
-    description: 車上ねらい・自動車盗・オートバイ盗・自転車盗のみ
+    title:
+      ja: 施錠関係
+      en: Lock status
+    description:
+      ja: 車上ねらい・自動車盗・オートバイ盗・自転車盗のみ
+      en: 車上ねらい, 自動車盗, オートバイ盗, and 自転車盗 only
   - name: anti_theft_device
-    title: 盗難防止装置の有無
-    description: 自動車盗・オートバイ盗のみ
+    title:
+      ja: 盗難防止装置の有無
+      en: Whether an anti-theft device was present
+    description:
+      ja: 自動車盗・オートバイ盗のみ
+      en: 自動車盗 and オートバイ盗 only
   - name: stolen_property
-    title: 現金以外の主な被害品
-    description: 部品ねらい・自動車盗・オートバイ盗のみ
+    title:
+      ja: 現金以外の主な被害品
+      en: Main stolen items other than cash
+    description:
+      ja: 部品ねらい・自動車盗・オートバイ盗のみ
+      en: 部品ねらい, 自動車盗, and オートバイ盗 only
   - name: source_prefecture
-    title: 公表元県警の都道府県
-    description: データを公表した都道府県警察。発生地の都道府県とは別に常に値を持つ
+    title:
+      ja: 公表元県警の都道府県
+      en: Prefecture of the publishing prefectural police
+    description:
+      ja: データを公表した都道府県警察。発生地の都道府県とは別に常に値を持つ
+      en: Prefectural police that published the data. Always has a value, separately from the prefecture of the place of occurrence
   - name: data_year
-    title: データ対象年
-    description: 公開データの対象年（西暦）。現在は2024年のみ
+    title:
+      ja: データ対象年
+      en: Data reference year
+    description:
+      ja: 公開データの対象年（西暦）。現在は2024年のみ
+      en: Target year of the published data (calendar year). Currently 2024 only

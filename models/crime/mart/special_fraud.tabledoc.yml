@@ -32,41 +32,85 @@ sources:
   - sagi
 columns:
   - name: classification_year
-    title: 手口の区分
-    description: 区分の適用開始年。2020 は令和2年の10類型、2026 は令和8年の区分
+    title:
+      ja: 手口の区分
+      en: Classification of modus operandi
+    description:
+      ja: 区分の適用開始年。2020 は令和2年の10類型、2026 は令和8年の区分
+      en: Year from which the classification applies. 2020 is the 10 types of 2020, and 2026 is the 2026 classification
   - name: year
-    title: 対象年
-    description: 西暦
+    title:
+      ja: 対象年
+      en: Target year
+    description:
+      ja: 西暦
+      en: Calendar year
   - name: month
-    title: 対象月
+    title:
+      ja: 対象月
+      en: Target month
     description: 1〜12
   - name: month_start
-    title: 対象月の初日
-    description: 月次の系列を描くための日付
+    title:
+      ja: 対象月の初日
+      en: First day of the target month
+    description:
+      ja: 月次の系列を描くための日付
+      en: Date for plotting monthly series
   - name: modus
-    title: 手口
+    title:
+      ja: 手口
+      en: Modus operandi
     description: |-
       特殊詐欺（全手口の合計）／オレオレ詐欺／預貯金詐欺／架空料金請求詐欺／還付金詐欺／融資保証金詐欺／
       金融商品詐欺／ギャンブル詐欺／交際あっせん詐欺／キャッシュカード詐欺盗／その他の特殊詐欺。
       令和8年の区分ではこれに ニセ警察詐欺／SNS型投資詐欺／SNS型ロマンス詐欺 が加わる
   - name: is_provisional
-    title: 暫定値
-    description: 当年の公表月までの暫定値なら true
+    title:
+      ja: 暫定値
+      en: Provisional value
+    description:
+      ja: 当年の公表月までの暫定値なら true
+      en: true if the value is provisional, covering up to the published month of the current year
   - name: recognized_cases
-    title: 認知件数
-    description: 警察が発生を認知した事件の数
+    title:
+      ja: 認知件数
+      en: Number of recognized cases
+    description:
+      ja: 警察が発生を認知した事件の数
+      en: Number of cases whose occurrence was recognized by the police
   - name: completed_cases
-    title: 既遂件数
-    description: 認知件数のうち既遂
+    title:
+      ja: 既遂件数
+      en: Completed cases
+    description:
+      ja: 認知件数のうち既遂
+      en: Completed cases among recognized cases
   - name: damage_amount_yen
-    title: 実質的な被害総額（円）
-    description: 詐取・窃取されたキャッシュカード等で ATM から引き出された額を加えた額。還付金詐欺は NULL
+    title:
+      ja: 実質的な被害総額（円）
+      en: Effective total amount of damage (yen)
+    description:
+      ja: 詐取・窃取されたキャッシュカード等で ATM から引き出された額を加えた額。還付金詐欺は NULL
+      en: Amount including money withdrawn from ATMs using cash cards and the like obtained by fraud or theft. NULL for 還付金詐欺
   - name: completed_damage_amount_yen
-    title: 被害総額（既遂のみ・円）
-    description: 還付金詐欺は両区分、その他の手口は令和2年の区分でだけ値がある。特殊詐欺全体とキャッシュカード詐欺盗は NULL
+    title:
+      ja: 被害総額（既遂のみ・円）
+      en: Total amount of damage (completed cases only, yen)
+    description:
+      ja: 還付金詐欺は両区分、その他の手口は令和2年の区分でだけ値がある。特殊詐欺全体とキャッシュカード詐欺盗は NULL
+      en: Values are present for 還付金詐欺 in both classifications, and for other methods only in the 2020 classification. NULL for communications fraud as a whole and for キャッシュカード詐欺盗
   - name: cleared_cases
-    title: 検挙件数
-    description: 当月に検挙した事件の数。ニセ警察詐欺の2025年は統計が無く NULL
+    title:
+      ja: 検挙件数
+      en: Number of cleared cases
+    description:
+      ja: 当月に検挙した事件の数。ニセ警察詐欺の2025年は統計が無く NULL
+      en: Number of cases cleared in the month. NULL for 2025 for ニセ警察詐欺 because there are no statistics
   - name: arrested_persons
-    title: 検挙人員
-    description: 当月に検挙した被疑者の数。ニセ警察詐欺の2025年は統計が無く NULL
+    title:
+      ja: 検挙人員
+      en: Number of persons arrested or otherwise cleared
+    description:
+      ja: 当月に検挙した被疑者の数。ニセ警察詐欺の2025年は統計が無く NULL
+      en: Number of suspects arrested or otherwise cleared in the month. NULL for 2025 for ニセ警察詐欺 because there are no statistics

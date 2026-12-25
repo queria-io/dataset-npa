@@ -30,10 +30,16 @@ sources:
   - statistics
 columns:
   - name: year
-    title: 対象年
-    description: 西暦。1～12月の確定値
+    title:
+      ja: 対象年
+      en: Target year
+    description:
+      ja: 西暦。1～12月の確定値
+      en: Calendar year. Final figures for January to December
   - name: crime_type
-    title: 罪種
+    title:
+      ja: 罪種
+      en: Crime category
     description: |-
       刑法犯総数／窃盗犯総数／重要犯罪総数／殺人／強盗／侵入強盗／放火／強制性交等（2022年まで）／
       不同意性交等（2023年から）／略取誘拐・人身売買／強制わいせつ（2022年まで）／不同意わいせつ（2023年から）／
@@ -41,18 +47,38 @@ columns:
       主な街頭犯罪総数／器物損壊／住居侵入。主な街頭犯罪総数は路上強盗・部品ねらい・車上ねらい・
       自動販売機ねらい・オートバイ盗・自転車盗の合計
   - name: prefecture_code
-    title: 都道府県コード
-    description: JIS X 0401 の2桁（01〜47）
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: JIS X 0401 の2桁（01〜47）
+      en: 2 digits of JIS X 0401 (01 to 47)
     entity: prefecture
   - name: prefecture
-    title: 都道府県
-    description: 北海道は方面別の内訳を畳んだ道全体の値
+    title:
+      ja: 都道府県
+      en: Prefecture
+    description:
+      ja: 北海道は方面別の内訳を畳んだ道全体の値
+      en: Hokkaido values are for the whole of Hokkaido, with the breakdown by area (homen) collapsed
   - name: recognized_cases
-    title: 認知件数
-    description: 警察が発生を認知した事件の数
+    title:
+      ja: 認知件数
+      en: Number of recognized cases
+    description:
+      ja: 警察が発生を認知した事件の数
+      en: Number of cases whose occurrence was recognized by the police
   - name: cleared_cases
-    title: 検挙件数
-    description: 当年に検挙した事件の数。前年以前に認知した事件を含む
+    title:
+      ja: 検挙件数
+      en: Number of cleared cases
+    description:
+      ja: 当年に検挙した事件の数。前年以前に認知した事件を含む
+      en: Number of cases cleared in the year. Includes cases recognized in previous years
   - name: arrested_persons
-    title: 検挙人員
-    description: 当年に検挙した被疑者の数
+    title:
+      ja: 検挙人員
+      en: Number of persons arrested or otherwise cleared
+    description:
+      ja: 当年に検挙した被疑者の数
+      en: Number of suspects arrested or otherwise cleared in the year

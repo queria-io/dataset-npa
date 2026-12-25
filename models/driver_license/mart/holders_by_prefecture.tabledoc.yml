@@ -29,27 +29,59 @@ sources:
   - menkyo
 columns:
   - name: year
-    title: 年
-    description: 西暦。12月31日現在
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: 西暦。12月31日現在
+      en: Calendar year. As of December 31
   - name: prefecture_code
-    title: 都道府県コード
-    description: JIS X 0401 の2桁（01〜47）
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: JIS X 0401 の2桁（01〜47）
+      en: 2 digits of JIS X 0401 (01 to 47)
     entity: prefecture
   - name: prefecture
-    title: 都道府県
-    description: 原典の「警視庁」は東京都
+    title:
+      ja: 都道府県
+      en: Prefecture
+    description:
+      ja: 原典の「警視庁」は東京都
+      en: '"警視庁" (Metropolitan Police Department) in the source data is Tokyo'
   - name: sex
-    title: 男女
-    description: 男・女
+    title:
+      ja: 男女
+      en: Sex
+    description:
+      ja: 男・女
+      en: '"男" (male), "女" (female)'
   - name: license_class
-    title: 免許の区分
-    description: 第一種免許・第二種免許（旅客を運送するための免許）
+    title:
+      ja: 免許の区分
+      en: License class
+    description:
+      ja: 第一種免許・第二種免許（旅客を運送するための免許）
+      en: 第一種免許 (Class 1 license) and 第二種免許 (Class 2 license, a license for carrying passengers)
   - name: license_type
-    title: 免許の種類
-    description: 大型・中型・準中型・普通・大型特殊・大型二輪・普通二輪・小型特殊・原付・牽引。準中型は2017年から。第二種は大型・中型・普通・大型特殊・牽引だけ
+    title:
+      ja: 免許の種類
+      en: License type
+    description:
+      ja: 大型・中型・準中型・普通・大型特殊・大型二輪・普通二輪・小型特殊・原付・牽引。準中型は2017年から。第二種は大型・中型・普通・大型特殊・牽引だけ
+      en: 大型 (large), 中型 (medium), 準中型 (semi-medium), 普通 (ordinary), 大型特殊 (large special), 大型二輪 (large motorcycle), 普通二輪 (ordinary motorcycle), 小型特殊 (small special), 原付 (moped), 牽引 (towing). 準中型 exists from 2017. Class 2 has only 大型, 中型, 普通, 大型特殊, and 牽引
   - name: holder_count
-    title: 保有者数
-    description: 人。上位の免許がこの種類である人の数
+    title:
+      ja: 保有者数
+      en: Number of holders
+    description:
+      ja: 人。上位の免許がこの種類である人の数
+      en: Persons. Number of people whose highest-ranking license is this type
   - name: source_sha256
-    title: 元のファイルの SHA-256
-    description: source_files の sha256 と結合する
+    title:
+      ja: 元のファイルの SHA-256
+      en: SHA-256 of the source file
+    description:
+      ja: source_files の sha256 と結合する
+      en: Joins with sha256 in source_files
