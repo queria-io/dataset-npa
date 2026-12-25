@@ -66,7 +66,6 @@ columns:
     title:
       ja: 町丁目（発生地）
       en: Block area (chome) (place of occurrence)
-    entity: small_area
   - name: occurred_date
     title:
       ja: 発生年月日（始期）

@@ -62,7 +62,6 @@ columns:
     description:
       ja: 区市町村名を除いた町丁字名。「以下不詳」は町丁字が不明の認知、NULL は区市町村名だけの行
       en: Block area or aza name excluding the ward, city, town, or village name. "以下不詳" is for recognized cases whose block area or aza is unknown, and NULL is for rows with only the ward, city, town, or village name
-    entity: small_area
   - name: total
     title:
       ja: 総合計
