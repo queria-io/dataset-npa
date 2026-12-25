@@ -46,7 +46,6 @@ columns:
   - name: town
     title: 町丁字
     description: 区市町村名を除いた町丁字名。「以下不詳」は町丁字が不明の認知、NULL は区市町村名だけの行
-    entity: small_area
   - name: total
     title: 総合計
     description: 刑法犯の認知件数の合計

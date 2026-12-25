@@ -46,7 +46,6 @@ columns:
     title: 市区町村（発生地）
   - name: town
     title: 町丁目（発生地）
-    entity: small_area
   - name: occurred_date
     title: 発生年月日（始期）
     description: |-
