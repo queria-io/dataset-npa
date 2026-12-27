@@ -14,22 +14,40 @@ description:
     The sources are the National Police Agency's traffic accident statistics, crime statistics, communications fraud statistics and driver's license statistics, the Metropolitan Police Department's reported cases by town block, and crime occurrence data from 13 prefectural police forces.
 image: cover.png
 topics:
-  - 警察庁
-  - 都道府県警察
-  - 交通事故
-  - 犯罪
-  - 犯罪統計
-  - 認知件数
-  - 検挙率
-  - 防犯
-  - 特殊詐欺
-  - 被害額
-  - 運転免許
-  - GIS
-  - 緯度経度
-  - 町丁目
-  - 警視庁
-  - 東京都
+  ja:
+    - 警察庁
+    - 都道府県警察
+    - 交通事故
+    - 犯罪
+    - 犯罪統計
+    - 認知件数
+    - 検挙率
+    - 防犯
+    - 特殊詐欺
+    - 被害額
+    - 運転免許
+    - GIS
+    - 緯度経度
+    - 町丁目
+    - 警視庁
+    - 東京都
+  en:
+    - National Police Agency
+    - prefectural police
+    - traffic accidents
+    - crime
+    - crime statistics
+    - reported cases
+    - clearance rate
+    - crime prevention
+    - communications fraud
+    - losses
+    - driver licenses
+    - GIS
+    - latitude and longitude
+    - neighborhoods
+    - Metropolitan Police Department
+    - Tokyo
 synonyms:
   - 交通事故
   - 人身事故
