@@ -1,0 +1,5 @@
+version: 2
+
+models:
+  - name: raw_police_stations
+  - name: raw_police_boxes
