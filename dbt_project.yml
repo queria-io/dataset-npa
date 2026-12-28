@@ -27,6 +27,15 @@ models:
         +materialized: ephemeral
       mart:
         +materialized: table
+    facility:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+      intermediate:
+        +materialized: ephemeral
+      mart:
+        +materialized: table
     crime:
       raw:
         +materialized: table

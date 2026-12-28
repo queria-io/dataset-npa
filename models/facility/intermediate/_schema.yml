@@ -1,0 +1,6 @@
+version: 2
+
+models:
+  - name: int_facility_address
+  - name: int_facility_geocode
+  - name: int_facility_location

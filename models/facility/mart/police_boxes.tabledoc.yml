@@ -1,0 +1,134 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 交番・駐在所
+  en: Police boxes (koban and chuzaisho)
+description:
+  ja: |-
+    全国の交番と駐在所の名称・所在地・所属する警察署を、1 施設 1 行で持つテーブルです。警察庁の「全国警察施設名称位置等」の最新の一覧（毎年 4 月 1 日現在）から作っています。
+
+    - 緯度経度は原典に無く、所在地を Queria の geocoder で変換したものです。大字・町までしか分からない所在地は、施設から数 km 離れることがあるので、coordinates_level で絞ってください
+    - 警察署とは prefecture_code と police_station で police_stations の prefecture_code と name に結合できます
+    - 電話番号は半分ほどの施設にしかありません
+  en: |-
+    A table of the name, address and parent police station of every police box (koban) and residential police box (chuzaisho) in Japan, with one row per facility. It is built from the latest list (as of April 1 each year) in the National Police Agency's names and locations of police facilities nationwide.
+
+    - The source has no coordinates. Latitude and longitude are converted from the address with the Queria geocoder. Where only the oaza or town is known, they can be several kilometers away from the facility, so filter by coordinates_level
+    - To join police stations, match prefecture_code and police_station with prefecture_code and name in police_stations
+    - Only about half of the facilities have a phone number
+topics:
+  - 交番
+  - 駐在所
+  - 警察署
+  - 警察庁
+  - 都道府県警察
+  - 所在地
+  - 防犯
+licenses:
+  - JP-PDL-1.0
+sources:
+  - overview
+primary_key: [prefecture_code, police_station, name]
+columns:
+  - name: name
+    title:
+      ja: 名称
+      en: Name
+    description:
+      ja: 「交番」「駐在所」まで含む名前
+      en: Name including 交番 or 駐在所
+  - name: name_kana
+    title:
+      ja: 名称の読み
+      en: Name reading
+    description:
+      ja: 「交番」「駐在所」を除いた部分のカタカナ
+      en: Katakana reading of the part before 交番 or 駐在所
+  - name: kind
+    title:
+      ja: 種類
+      en: Kind
+    description:
+      ja: 交番・駐在所
+      en: 交番 (koban, a police box staffed in shifts), 駐在所 (chuzaisho, a police box where an officer lives)
+  - name: police_station
+    title:
+      ja: 所属する警察署
+      en: Parent police station
+    description:
+      ja: police_stations の name と同じ表記
+      en: Same spelling as name in police_stations
+  - name: prefecture_code
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: JIS X 0401 の2桁（01〜47）
+      en: 2 digits of JIS X 0401 (01 to 47)
+    entity: prefecture
+  - name: prefecture
+    title:
+      ja: 都道府県
+      en: Prefecture
+  - name: local_government_code
+    title:
+      ja: 地方公共団体コード
+      en: Local government code
+    description:
+      ja: 所在地の市区町村の全国地方公共団体コード（6 桁）。政令指定都市は区。原典のコードには同名の別の市町村のものが混じるので、所在地から求めている
+      en: 6-digit local government code of the municipality of the address. The ward for ordinance-designated cities. Derived from the address, because some codes in the source belong to a different municipality with the same name
+    entity: city
+  - name: postal_code
+    title:
+      ja: 郵便番号
+      en: Postal code
+    description:
+      ja: 7 桁（ハイフンなし）
+      en: 7 digits (no hyphen)
+    entity: jp.postal_code
+  - name: address
+    title:
+      ja: 所在地
+      en: Address
+    description:
+      ja: 都道府県から始まる所在地。解体済みで所在地の無い施設は NULL
+      en: Address starting with the prefecture. NULL for a facility that was demolished and has no address
+  - name: phone
+    title:
+      ja: 電話番号
+      en: Phone number
+    description:
+      ja: 原典に無ければ NULL
+      en: NULL if the source has none
+  - name: latitude
+    title:
+      ja: 緯度（北緯・十進度）
+      en: Latitude (north, decimal degrees)
+    description:
+      ja: 所在地を Queria の geocoder で変換した座標。市区町村までしか分からなければ NULL
+      en: Coordinates converted from the address with the Queria geocoder. NULL if only the municipality is known
+  - name: longitude
+    title:
+      ja: 経度（東経・十進度）
+      en: Longitude (east, decimal degrees)
+  - name: geometry
+    title:
+      ja: 位置
+      en: Location
+    description:
+      ja: 緯度経度の地点（POINT）
+      en: Point at the latitude and longitude
+  - name: coordinates_level
+    title:
+      ja: 座標の細かさ
+      en: Coordinate granularity
+    description:
+      ja: 座標が指す単位。residence_number（住居番号）・land_number（地番）・parent_land_number（枝番を除いた地番）・block_number（街区）・chome（丁目）・larger_section_town（大字・町）など。larger_section_town の座標は施設から数 km 離れることがある。city（市区町村）と prefecture（都道府県）の行は緯度経度を入れない
+      en: The unit that the coordinates point to, such as residence_number, land_number, parent_land_number (the land number without its branch number), block_number, chome and larger_section_town (oaza or town). Coordinates of larger_section_town can be several kilometers away from the facility. Rows of city and prefecture have no latitude and longitude
+  - name: as_of
+    title:
+      ja: 基準日
+      en: As-of date
+  - name: source_url
+    title:
+      ja: 出典のファイル
+      en: Source file

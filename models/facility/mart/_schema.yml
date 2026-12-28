@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: police_stations
+    access: public
+    columns:
+      - name: name
+      - name: name_kana
+      - name: headquarters_code
+      - name: headquarters
+      - name: station_number
+      - name: prefecture_code
+      - name: prefecture
+      - name: local_government_code
+      - name: postal_code
+      - name: address
+      - name: phone
+      - name: latitude
+      - name: longitude
+      - name: geometry
+      - name: coordinates_level
+      - name: jurisdiction
+      - name: note
+      - name: as_of
+      - name: source_url
+
+  - name: police_boxes
+    access: public
+    columns:
+      - name: name
+      - name: name_kana
+      - name: kind
+      - name: police_station
+      - name: prefecture_code
+      - name: prefecture
+      - name: local_government_code
+      - name: postal_code
+      - name: address
+      - name: phone
+      - name: latitude
+      - name: longitude
+      - name: geometry
+      - name: coordinates_level
+      - name: as_of
+      - name: source_url

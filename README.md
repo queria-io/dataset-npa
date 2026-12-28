@@ -1,6 +1,6 @@
 # 警察庁・都道府県警察 犯罪・交通事故統計
 
-警察庁・警視庁・都道府県警察が公開する交通事故と犯罪のオープンデータを、SQL で検索・集計できるテーブルにしたデータセットです。交通事故は 1 件ごとの地点、犯罪は町丁目単位の発生情報と都道府県別・全国の統計を持ちます。
+警察庁・警視庁・都道府県警察が公開する交通事故と犯罪のオープンデータを、SQL で検索・集計できるテーブルにしたデータセットです。交通事故は 1 件ごとの地点、犯罪は町丁目単位の発生情報と都道府県別・全国の統計を持ちます。全国の警察署と交番・駐在所の所在地もあります。
 
 ## 出典と利用条件
 
@@ -9,10 +9,11 @@
 - [警察庁 犯罪統計](https://www.npa.go.jp/publications/statistics/sousa/statistics.html)（政府統計の総合窓口 e-Stat 掲載の CSV）
 - [警察庁 特殊詐欺の認知・検挙状況等について](https://www.npa.go.jp/publications/statistics/sousa/sagi.html)
 - [警察庁 運転免許統計](https://www.npa.go.jp/publications/statistics/koutsuu/menkyo.html)
+- [警察庁 全国警察施設名称位置等](https://www.npa.go.jp/about/overview/index.html)
 - [警視庁 区市町村の町丁別、罪種別及び手口別認知件数](https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/jokyo/ninchikensu.html)
 
 
-交通事故統計情報・特殊詐欺の統計・運転免許統計は、警察庁ウェブサイトのコンテンツに準拠する
+交通事故統計情報・特殊詐欺の統計・運転免許統計・全国警察施設名称位置等は、警察庁ウェブサイトのコンテンツに準拠する
 [公共データ利用規約（第1.0版）（PDL1.0）](https://www.npa.go.jp/rules/index.html)に従います。
 
 犯罪統計資料は、[政府統計の総合窓口（e-Stat）利用規約（政府標準利用規約（第2.0版）準拠）](https://www.e-stat.go.jp/terms-of-use)に従います。
@@ -49,6 +50,8 @@
 | `driver_license.holders_by_prefecture` | 都道府県別・男女別・免許の種類別の運転免許保有者数（2015 年末から毎年） | 14,288 |
 | `driver_license.holders_by_age_group` | 全国の年齢階級別・男女別・免許の種類別の運転免許保有者数（2015 年末から毎年） | 4,560 |
 | `driver_license.source_files` | 運転免許保有者数の元になった Excel（1 ファイル 1 行） | 11 |
+| `facility.police_stations` | 全国の警察署の所在地・緯度経度・管轄区域（最新の 4 月 1 日現在） | 1,140 |
+| `facility.police_boxes` | 全国の交番・駐在所の所在地・緯度経度・所属する警察署（最新の 4 月 1 日現在） | 11,850 |
 | `code.prefecture` | 交通事故統計の都道府県コード（警察）と JIS の都道府県コードの対応 | 51 |
 
 ## 使い方
@@ -320,6 +323,38 @@ modus が「特殊詐欺」の行は全手口の合計なので、手口の行�
 - media_type: メディアタイプ（VARCHAR）
 - retrieved_at: 取得時刻（TIMESTAMP WITH TIME ZONE、UTC）
 - etag / last_modified: 応答のヘッダー（VARCHAR、無ければ NULL）
+
+## facility.police_stations
+
+警察庁の「全国警察施設名称位置等」の警察署の一覧です。1警察署で1行、最新の一覧（毎年4月1日現在）だけを収録します。
+
+- name: 名称（VARCHAR、「警察署」まで含む）
+- name_kana: 名称の読み（VARCHAR、「警察署」を除いた部分）
+- headquarters_code / headquarters: 警察本部番号・警察本部（VARCHAR、番号は原典の3桁。交通事故統計の都道府県コードとは別）
+- station_number: 警察署番号（VARCHAR、警察本部の中の2桁）
+- prefecture_code / prefecture: 都道府県（VARCHAR、コードは JIS X 0401 の2桁）
+- local_government_code: 地方公共団体コード（VARCHAR、6桁。所在地から求めた値）
+- postal_code: 郵便番号（VARCHAR、7桁）
+- address: 所在地（VARCHAR、都道府県から）
+- phone: 電話番号（VARCHAR）
+- latitude / longitude / geometry: 所在地を Queria の geocoder で変換した座標（DOUBLE・GEOMETRY）
+- coordinates_level: 座標が指す単位（VARCHAR、住居番号・地番・街区・大字など）
+- jurisdiction: 管轄区域（VARCHAR、原典の文章）
+- note: 備考（VARCHAR、統合・移転・仮庁舎など）
+- as_of: 基準日（DATE）
+- source_url: 出典のファイル（VARCHAR）
+
+原典に緯度経度は無く、座標は所在地から求めています。大字・町までしか分からない所在地は、座標が施設から数 km 離れることがあります。
+市区町村までしか分からない所在地の緯度経度は NULL です。
+原典の全国地方公共団体コードには、同名の別の市町村のコード（山梨県南部町に青森県南部町など）が混じるので、使っていません。
+
+## facility.police_boxes
+
+同じ一覧の交番・駐在所です。1施設で1行です。`name`・`kind`（交番／駐在所）・`police_station`（所属する警察署）のほかは、
+`facility.police_stations` と同じ意味の列です（警察本部・警察署番号・管轄区域・備考はありません）。
+
+- `police_station` は `facility.police_stations` の `name` と同じ表記にそろえています。同じ名前の警察署が別の都道府県にあるので、`prefecture_code` と合わせて結合してください
+- 電話番号は原典にある施設だけです。ほかは NULL です
 
 ## 更新
 
