@@ -14,7 +14,7 @@ models:
       raw:
         +materialized: table
       stg:
-        +materialized: view
+        +materialized: ephemeral
       mart:
         +materialized: table
     code:
@@ -40,6 +40,6 @@ models:
       raw:
         +materialized: table
       stg:
-        +materialized: view
+        +materialized: ephemeral
       mart:
         +materialized: table

@@ -1,0 +1,114 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: driver_license.holders_by_prefecture
+title:
+  ja: 運転免許保有者数（都道府県別・免許の種類別）
+  en: Driver's license holders by prefecture and license type
+description:
+  ja: '運転免許を持つ人の数を、1 年×1 都道府県×男女×1 つの免許の種類で 1 行に持つテーブルです。警察庁の運転免許統計の年末現在の値で、2015 年末から毎年の値を収録します。交通事故の件数を免許保有者当たりで比べるときの分母に使えます。
+
+
+    - 1 人を 1 回だけ数えます。2 種類以上の免許を持つ人は上位の免許（第二種の大型・中型・普通・大型特殊・牽引、第一種の大型・中型・準中型・普通・大型特殊・大型二輪・普通二輪・小型特殊・原付の順）に入るので、免許の種類を合計すると保有者数になります。大型二輪などの免許を持つ人の総数は分かりません
+
+    - 普通免許は取った時期で入る種類が違います。2007 年 6 月 1 日までに取った人は中型、2007 年 6 月 2 日から 2017 年 3 月 11
+    日までに取った人は準中型（2016 年末までの値では普通）に入ります。年をまたいで種類ごとの人数を比べないでください
+
+    - 値は警察庁が後から訂正することがあります。どのファイルから取った値かは source_sha256 で source_files と結合すると分かります
+
+    - 男女計・小計・合計の行はありません'
+  en: 'A table of the number of people who hold a driver''s license, with one row
+    per year, prefecture, sex and license type. The values are those at the end of
+    each year from the National Police Agency''s driver''s license statistics, for
+    every year from the end of 2015. You can use it as the denominator when comparing
+    traffic accident counts per license holder.
+
+
+    - Each person is counted only once. A person who holds two or more licenses is
+    counted under the highest one (in this order: Class 2 large, medium, ordinary,
+    large special and trailer, then Class 1 large, medium, semi-medium, ordinary,
+    large special, large motorcycle, ordinary motorcycle, small special and moped),
+    so the sum over license types equals the number of license holders. The total
+    number of people who hold a large motorcycle license or a similar license cannot
+    be derived
+
+    - The license type that an ordinary license falls under depends on when it was
+    obtained. People who obtained it on or before June 1, 2007 are counted under medium,
+    and people who obtained it from June 2, 2007 to March 11, 2017 are counted under
+    semi-medium (ordinary in values up to the end of 2016). Do not compare the number
+    of people by license type across years
+
+    - The National Police Agency may correct values later. To find which file a value
+    came from, join with source_files on source_sha256
+
+    - There are no rows for male and female combined, subtotals or totals'
+topics:
+- 警察庁
+- 運転免許
+- 免許保有者
+- 都道府県
+- 交通安全
+licenses:
+- JP-PDL-1.0
+sources:
+- menkyo
+columns:
+- name: year
+  title:
+    ja: 年
+    en: Year
+  description:
+    ja: 西暦。12月31日現在
+    en: Calendar year. As of December 31
+- name: prefecture_code
+  title:
+    ja: 都道府県コード
+    en: Prefecture code
+  description:
+    ja: JIS X 0401 の2桁（01〜47）
+    en: 2 digits of JIS X 0401 (01 to 47)
+  entity: jp.prefecture
+- name: prefecture
+  title:
+    ja: 都道府県
+    en: Prefecture
+  description:
+    ja: 原典の「警視庁」は東京都
+    en: '"警視庁" (Metropolitan Police Department) in the source data is Tokyo'
+- name: sex
+  title:
+    ja: 男女
+    en: Sex
+  description:
+    ja: 男・女
+    en: '"男" (male), "女" (female)'
+- name: license_class
+  title:
+    ja: 免許の区分
+    en: License class
+  description:
+    ja: 第一種免許・第二種免許（旅客を運送するための免許）
+    en: 第一種免許 (Class 1 license) and 第二種免許 (Class 2 license, a license for carrying
+      passengers)
+- name: license_type
+  title:
+    ja: 免許の種類
+    en: License type
+  description:
+    ja: 大型・中型・準中型・普通・大型特殊・大型二輪・普通二輪・小型特殊・原付・牽引。準中型は2017年から。第二種は大型・中型・普通・大型特殊・牽引だけ
+    en: 大型 (large), 中型 (medium), 準中型 (semi-medium), 普通 (ordinary), 大型特殊 (large special),
+      大型二輪 (large motorcycle), 普通二輪 (ordinary motorcycle), 小型特殊 (small special), 原付
+      (moped), 牽引 (towing). 準中型 exists from 2017. Class 2 has only 大型, 中型, 普通, 大型特殊,
+      and 牽引
+- name: holder_count
+  title:
+    ja: 保有者数
+    en: Number of holders
+  description:
+    ja: 人。上位の免許がこの種類である人の数
+    en: Persons. Number of people whose highest-ranking license is this type
+- name: source_sha256
+  title:
+    ja: 元のファイルの SHA-256
+    en: SHA-256 of the source file
+  description:
+    ja: source_files の sha256 と結合する
+    en: Joins with sha256 in source_files

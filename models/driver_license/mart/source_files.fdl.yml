@@ -1,4 +1,5 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: driver_license.source_files
 title:
   ja: 取り込んだファイル（運転免許統計）
   en: Ingested files (driver's license statistics)

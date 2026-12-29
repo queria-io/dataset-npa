@@ -1,0 +1,230 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: crime.tokyo_town_crime
+title:
+  ja: 東京都の町丁字別・罪種別・手口別の認知件数
+  en: Reported cases in Tokyo by town block, offense type and modus operandi
+description:
+  ja: '東京都内の刑法犯の認知件数を、町丁字ごとに罪種・手口の 37 区分で持つテーブルです。警視庁の公表値の年累計で、1 年×1 町丁字で 1 行、2009
+    年から 2025 年までです。
+
+
+    - 認知が 0 件の町丁字は行がありません。0 件として扱ってください
+
+    - total は罪種の計（*_total）の合計、罪種の計は手口の合計なので、計と手口を足し合わせないでください
+
+    - 発生地が都外・不明の認知は含まないので、町丁字の合計は都全体の公表値と一致しません'
+  en: 'A table of reported Penal Code offenses in Tokyo, by town block, in 37 categories
+    of offense type and modus operandi. The values are annual cumulative totals published
+    by the Metropolitan Police Department, with one row per year and town block, from
+    2009 to 2025.
+
+
+    - Town blocks with no reported cases have no row. Treat them as zero
+
+    - total is the sum of the offense type totals (*_total), and each offense type
+    total is the sum of its modus operandi, so do not add totals and modus operandi
+    together
+
+    - Cases that occurred outside Tokyo or at an unknown location are not included,
+    so the sum over town blocks does not match the published figure for all of Tokyo'
+topics:
+- 警視庁
+- 東京都
+- 犯罪
+- 認知件数
+- 町丁目
+- 町丁字
+- 罪種
+- 手口
+- 侵入窃盗
+- 自転車盗
+- 万引き
+- 治安
+licenses:
+- CC-BY-4.0
+sources:
+- ninchikensu
+columns:
+- name: year
+  title:
+    ja: 対象年
+    en: Target year
+  description:
+    ja: 西暦。1〜12月の年累計
+    en: Calendar year. Cumulative total for January to December
+- name: city_code
+  title:
+    ja: 市区町村コード
+    en: Municipality code
+  description:
+    ja: 全国地方公共団体コード6桁（チェックデジット付き）
+    en: 6-digit local government code (with check digit)
+  entity: jp.city
+- name: municipality
+  title:
+    ja: 区市町村
+    en: Ward or municipality
+  description:
+    ja: 区市町村名。原表の郡名・島名（西多摩郡・三宅島など）は外してある
+    en: Name of the ward, city, town, or village. District (gun) and island names
+      in the original table (such as 西多摩郡 and 三宅島) have been removed
+- name: town
+  title:
+    ja: 町丁字
+    en: Town or block area (chome)
+  description:
+    ja: 区市町村名を除いた町丁字名。「以下不詳」は町丁字が不明の認知、NULL は区市町村名だけの行
+    en: Block area or aza name excluding the ward, city, town, or village name. "以下不詳"
+      is for recognized cases whose block area or aza is unknown, and NULL is for
+      rows with only the ward, city, town, or village name
+- name: total
+  title:
+    ja: 総合計
+    en: Grand total
+  description:
+    ja: 刑法犯の認知件数の合計
+    en: Total number of recognized Penal Code offenses
+- name: heinous_total
+  title:
+    ja: 凶悪犯計
+    en: Total felonious offenses
+- name: heinous_robbery
+  title:
+    ja: 凶悪犯（強盗）
+    en: Felonious offenses (robbery)
+- name: heinous_other
+  title:
+    ja: 凶悪犯（その他）
+    en: Felonious offenses (other)
+- name: violent_total
+  title:
+    ja: 粗暴犯計
+    en: Total violent offenses
+- name: violent_unlawful_assembly
+  title:
+    ja: 粗暴犯（凶器準備集合）
+    en: Violent offenses (unlawful assembly with weapons)
+- name: violent_assault
+  title:
+    ja: 粗暴犯（暴行）
+    en: Violent offenses (assault)
+- name: violent_injury
+  title:
+    ja: 粗暴犯（傷害）
+    en: Violent offenses (bodily injury)
+- name: violent_intimidation
+  title:
+    ja: 粗暴犯（脅迫）
+    en: Violent offenses (intimidation)
+- name: violent_extortion
+  title:
+    ja: 粗暴犯（恐喝）
+    en: Violent offenses (extortion)
+- name: burglary_total
+  title:
+    ja: 侵入窃盗計
+    en: Total break-in theft
+- name: burglary_safe
+  title:
+    ja: 侵入窃盗（金庫破り）
+    en: Burglary (safe breaking)
+- name: burglary_school
+  title:
+    ja: 侵入窃盗（学校荒し）
+    en: Burglary (school break-in)
+- name: burglary_office
+  title:
+    ja: 侵入窃盗（事務所荒し）
+    en: Burglary (office break-in)
+- name: burglary_shop
+  title:
+    ja: 侵入窃盗（出店荒し）
+    en: Burglary (shop break-in)
+- name: burglary_vacant_house
+  title:
+    ja: 侵入窃盗（空き巣）
+    en: Burglary (unoccupied home)
+- name: burglary_night
+  title:
+    ja: 侵入窃盗（忍込み）
+    en: Burglary (nighttime intrusion while residents sleep)
+- name: burglary_occupied_house
+  title:
+    ja: 侵入窃盗（居空き）
+    en: Burglary (intrusion while residents are at home)
+- name: burglary_other
+  title:
+    ja: 侵入窃盗（その他）
+    en: Burglary (other)
+- name: non_burglary_total
+  title:
+    ja: 非侵入窃盗計
+    en: Total non-break-in theft
+- name: non_burglary_car
+  title:
+    ja: 非侵入窃盗（自動車盗）
+    en: Non-burglary theft (car theft)
+- name: non_burglary_motorcycle
+  title:
+    ja: 非侵入窃盗（オートバイ盗）
+    en: Non-burglary theft (motorcycle theft)
+- name: non_burglary_bicycle
+  title:
+    ja: 非侵入窃盗（自転車盗）
+    en: Non-burglary theft (bicycle theft)
+- name: non_burglary_from_car
+  title:
+    ja: 非侵入窃盗（車上ねらい）
+    en: Non-burglary theft (theft from vehicles)
+- name: non_burglary_vending_machine
+  title:
+    ja: 非侵入窃盗（自販機ねらい）
+    en: Non-burglary theft (vending machine theft)
+- name: non_burglary_construction_site
+  title:
+    ja: 非侵入窃盗（工事場ねらい）
+    en: Non-burglary theft (construction site theft)
+- name: non_burglary_pickpocket
+  title:
+    ja: 非侵入窃盗（すり）
+    en: Non-burglary theft (pickpocketing)
+- name: non_burglary_snatching
+  title:
+    ja: 非侵入窃盗（ひったくり）
+    en: Non-burglary theft (purse snatching)
+- name: non_burglary_unattended
+  title:
+    ja: 非侵入窃盗（置引き）
+    en: Non-burglary theft (theft of unattended belongings)
+- name: non_burglary_shoplifting
+  title:
+    ja: 非侵入窃盗（万引き）
+    en: Non-burglary theft (shoplifting)
+- name: non_burglary_other
+  title:
+    ja: 非侵入窃盗（その他）
+    en: Non-burglary theft (other)
+- name: other_total
+  title:
+    ja: その他計
+    en: Total other offenses
+- name: other_fraud
+  title:
+    ja: その他（詐欺）
+    en: Other offenses (fraud)
+- name: other_embezzlement_lost_property
+  title:
+    ja: その他（占有離脱物横領）
+    en: Other offenses (embezzlement of lost property)
+- name: other_intellectual
+  title:
+    ja: その他（その他知能犯）
+    en: Other offenses (other intellectual offenses)
+- name: other_gambling
+  title:
+    ja: その他（賭博）
+    en: Other offenses (gambling)
+- name: other_penal_code
+  title:
+    ja: その他（その他刑法犯）
+    en: Other offenses (other Penal Code offenses)

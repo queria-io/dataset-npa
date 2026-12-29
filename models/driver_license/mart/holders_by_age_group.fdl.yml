@@ -1,4 +1,5 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: driver_license.holders_by_age_group
 title:
   ja: 運転免許保有者数（年齢階級別・免許の種類別）
   en: Driver's license holders by age group and license type
