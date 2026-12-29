@@ -1,0 +1,5 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: crime
+title:
+  ja: 犯罪発生情報・犯罪統計
+  en: Crime occurrence data and crime statistics

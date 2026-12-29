@@ -1,4 +1,5 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: crime.raw_town_crime
 description: |-
   警視庁 区市町村の町丁別、罪種別及び手口別認知件数（年累計）の生データ。
   2009〜2016年の Excel（区市町村ごとのシート）と2017年以降の CSV から町丁字の行を取り出したもの。
