@@ -3,4 +3,5 @@ version: 2
 models:
   - name: stg_driver_license_holders_by_prefecture
   - name: stg_driver_license_holders_by_age_group
+  - name: stg_driver_license_surrenders
   - name: stg_driver_license_source_files

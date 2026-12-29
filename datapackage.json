@@ -5,8 +5,8 @@
     "en": "Crime and traffic accident statistics from the National Police Agency and prefectural police"
   },
   "description": {
-    "ja": "警察庁・警視庁・都道府県警察が公開する交通事故と犯罪のオープンデータです。交通事故は 1 件ごとの地点、犯罪は町丁目単位の発生情報と都道府県別・全国の統計を持ちます。\n運転免許は都道府県別・年齢階級別の保有者数を持ちます。\n施設は全国の警察署と交番・駐在所の所在地と緯度経度を持ちます。\n出典は警察庁の交通事故統計情報・犯罪統計・特殊詐欺の統計・運転免許統計・全国警察施設名称位置等、警視庁の町丁別認知件数、13 府県警の犯罪発生情報です。",
-    "en": "Open data on traffic accidents and crime published by the National Police Agency, the Metropolitan Police Department and prefectural police. Traffic accidents have the location of each accident. Crime data has occurrence information by town block, and statistics by prefecture and for the whole country.\nDriver's license data has the number of license holders by prefecture and by age group.\nFacility data has the addresses and coordinates of police stations and police boxes nationwide.\nThe sources are the National Police Agency's traffic accident statistics, crime statistics, communications fraud statistics, driver's license statistics and list of police facilities, the Metropolitan Police Department's reported cases by town block, and crime occurrence data from 13 prefectural police forces."
+    "ja": "警察庁・警視庁・都道府県警察が公開する交通事故と犯罪のオープンデータです。交通事故は 1 件ごとの地点、犯罪は町丁目単位の発生情報と都道府県別・全国の統計を持ちます。\n運転免許は都道府県別・年齢階級別の保有者数と、自主返納の件数を持ちます。\n施設は全国の警察署と交番・駐在所の所在地と緯度経度を持ちます。\n出典は警察庁の交通事故統計情報・犯罪統計・特殊詐欺の統計・運転免許統計・全国警察施設名称位置等、警視庁の町丁別認知件数、13 府県警の犯罪発生情報です。",
+    "en": "Open data on traffic accidents and crime published by the National Police Agency, the Metropolitan Police Department and prefectural police. Traffic accidents have the location of each accident. Crime data has occurrence information by town block, and statistics by prefecture and for the whole country.\nDriver's license data has the number of license holders and voluntary surrenders by prefecture and by age group.\nFacility data has the addresses and coordinates of police stations and police boxes nationwide.\nThe sources are the National Police Agency's traffic accident statistics, crime statistics, communications fraud statistics, driver's license statistics and list of police facilities, the Metropolitan Police Department's reported cases by town block, and crime occurrence data from 13 prefectural police forces."
   },
   "image": "cover.png",
   "topics": {
@@ -70,6 +70,9 @@
     "町丁字別犯罪",
     "免許保有者数",
     "高齢ドライバー",
+    "免許返納",
+    "自主返納",
+    "運転経歴証明書",
     "派出所",
     "警察施設"
   ],

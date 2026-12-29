@@ -1,0 +1,100 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: driver_license.surrenders_by_prefecture
+title:
+  ja: 運転免許の自主返納と運転経歴証明書の件数（都道府県別・年齢階級別）
+  en: Voluntary driver's license surrenders and driving history certificates by prefecture and age group
+description:
+  ja: |-
+    本人の申請で運転免許を取り消した件数（自主返納）と、運転経歴証明書を交付した件数を、1 年×1 都道府県×1 年齢階級で 1 行に持つテーブルです。警察庁の運転免許統計の年間の値で、2015 年から収録します。
+
+    - 取消件数に、複数の免許のうち一部だけを取り消した件数は含みません
+    - 交付件数に再交付は含みません。2025 年は、マイナンバーカードに運転経歴情報を記録した件数を含みます
+    - 年齢階級は重なりません。原典の「65歳以上」「75歳以上」などの値は、min_age で絞って合計すると出ます
+  en: |-
+    A table of the number of driver's licenses revoked at the holder's own request (voluntary surrenders) and the number of driving history certificates issued, with one row per year, prefecture and age group. The values are annual counts from the National Police Agency's driver's license statistics, from 2015.
+
+    - The number of surrenders does not include cases where only some of a person's licenses were revoked
+    - The number of certificates does not include reissues. The values for 2025 include driving history information recorded on My Number cards
+    - The age groups do not overlap. To get the source's values such as "65 or older" and "75 or older", filter by min_age and sum
+topics:
+  - 警察庁
+  - 運転免許
+  - 自主返納
+  - 申請取消
+  - 運転経歴証明書
+  - 高齢運転者
+  - 都道府県
+  - 交通安全
+licenses:
+  - JP-PDL-1.0
+sources:
+  - menkyo
+primary_key:
+  - year
+  - prefecture_code
+  - age_group
+columns:
+  - name: year
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: 西暦。1月から12月までの件数
+      en: Calendar year. Counts from January to December
+  - name: prefecture_code
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: JIS X 0401 の2桁（01〜47）
+      en: 2 digits of JIS X 0401 (01 to 47)
+    entity: jp.prefecture
+  - name: prefecture
+    title:
+      ja: 都道府県
+      en: Prefecture
+    description:
+      ja: 原典の「警視庁」は東京都。北海道は5つの方面の合計
+      en: '"警視庁" (Metropolitan Police Department) in the source data is Tokyo. Hokkaido is the sum of its five police areas'
+  - name: age_group
+    title:
+      ja: 年齢階級
+      en: Age group
+    description:
+      ja: 65歳未満、65-69 から 80-84 までの5歳階級、85歳以上
+      en: 65歳未満 (under 65), 5-year age classes of 65-69 through 80-84, and 85歳以上 (85 or older)
+  - name: min_age
+    title:
+      ja: 年齢の下限
+      en: Lower age limit
+    description:
+      ja: 歳。65歳未満は NULL
+      en: Years of age. NULL for under 65
+  - name: max_age
+    title:
+      ja: 年齢の上限
+      en: Upper age limit
+    description:
+      ja: 歳。85歳以上は NULL
+      en: Years of age. NULL for 85 or older
+  - name: surrenders
+    title:
+      ja: 申請取消件数
+      en: Voluntary surrenders
+    description:
+      ja: 件。本人の申請による運転免許の取消し（自主返納）
+      en: Number of driver's licenses revoked at the holder's own request
+  - name: driving_history_certificates
+    title:
+      ja: 運転経歴証明書交付件数
+      en: Driving history certificates issued
+    description:
+      ja: 件。運転免許を返納した人などが申請して受け取る証明書。申請取消件数より多い行もある
+      en: Number of certificates issued on application to people such as those who surrendered their license. Some rows have more certificates than surrenders
+  - name: source_sha256
+    title:
+      ja: 元のファイルの SHA-256
+      en: SHA-256 of the source file
+    description:
+      ja: source_files の sha256 と結合する
+      en: Joins with sha256 in source_files
