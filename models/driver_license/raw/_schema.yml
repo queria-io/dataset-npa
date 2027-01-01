@@ -12,6 +12,20 @@ models:
       - name: holders
       - name: source_sha256
 
+  - name: raw_driver_license_surrenders
+    columns:
+      - name: year
+      - name: item
+      - name: region
+      - name: row_label
+      - name: total
+      - name: age_65_and_over
+      - name: age_70_and_over
+      - name: age_75_and_over
+      - name: age_80_and_over
+      - name: age_85_and_over
+      - name: source_sha256
+
   - name: raw_driver_license_source_files
     columns:
       - name: file

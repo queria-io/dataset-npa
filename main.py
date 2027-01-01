@@ -10,8 +10,8 @@
            手口×年月の CSV へ整形する。
 5. town_crime: 警視庁の町丁別、罪種別及び手口別認知件数（年累計）を取得し、
            年×町丁字の CSV へ整形する。
-6. driver_license: 警察庁 運転免許統計の補足資料から種類別の免許保有者数の表を取得し、
-           表×行×免許の種類の CSV へ整形する。
+6. driver_license: 警察庁 運転免許統計から種類別の免許保有者数の表と、都道府県別の
+           申請取消件数・運転経歴証明書交付件数の表を取得し、CSV へ整形する。
 7. facilities: 警察庁 全国警察施設名称位置等の警察署と交番・駐在所の一覧を取得し、
            値を変えずに CSV へ保存する。
 8. dbt:    dbt ビルド。警察署と交番・駐在所の所在地は、途中で geocoder を呼んで座標にする。
@@ -40,6 +40,7 @@ CRIME_STATS_CSV_PATH = WORK_DIR / "npa_crime_stats.csv"
 FRAUD_STATS_CSV_PATH = WORK_DIR / "npa_fraud_stats.csv"
 TOWN_CRIME_CSV_PATH = WORK_DIR / "npa_town_crime.csv"
 DRIVER_LICENSE_CSV_PATH = WORK_DIR / "npa_driver_license.csv"
+DRIVER_LICENSE_SURRENDERS_CSV_PATH = WORK_DIR / "npa_driver_license_surrenders.csv"
 DRIVER_LICENSE_SOURCE_FILES_PATH = WORK_DIR / "npa_driver_license_source_files.ndjson"
 POLICE_STATIONS_CSV_PATH = WORK_DIR / "npa_police_stations.csv"
 POLICE_BOXES_CSV_PATH = WORK_DIR / "npa_police_boxes.csv"
@@ -77,8 +78,10 @@ def main() -> None:
     logger.info(f"  npa_town_crime.csv: {rows} rows")
 
     logger.info("6/8: driver_license (運転免許統計)")
-    rows = driver_license.download_and_normalize(DRIVER_LICENSE_CSV_PATH, DRIVER_LICENSE_SOURCE_FILES_PATH)
-    logger.info(f"  npa_driver_license.csv: {rows} rows")
+    holders, surrenders = driver_license.download_and_normalize(
+        DRIVER_LICENSE_CSV_PATH, DRIVER_LICENSE_SURRENDERS_CSV_PATH, DRIVER_LICENSE_SOURCE_FILES_PATH
+    )
+    logger.info(f"  npa_driver_license.csv: {holders} rows, npa_driver_license_surrenders.csv: {surrenders} rows")
 
     logger.info("7/8: facilities (警察署・交番・駐在所の一覧)")
     stations, boxes = facilities.download_and_normalize(POLICE_STATIONS_CSV_PATH, POLICE_BOXES_CSV_PATH)
